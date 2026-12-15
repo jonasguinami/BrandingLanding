@@ -1,142 +1,2420 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Branding Landing por Jonas Guinami. Landing pages de alta conversão com design de impacto, animações de scroll e alinhamento perfeito para desktop e mobile.">
-    <meta name="keywords" content="landing page, branding, jonas guinami, conversão, seo, animação scroll, design responsivo">
-    
-    <title>Branding Landing | Impacto Digital Estratégico - por Jonas Guinami</title>
-    
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090B">
+  <meta name="color-scheme" content="dark light">
+
+  <title>Landing Branding | Design com propósito</title>
+
+  <meta
+    name="description"
+    content="A Landing Branding desenvolve identidades visuais, landing pages e experiências digitais com foco em estratégia, design e conversão."
+  >
+
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Landing Branding">
+  <meta
+    property="og:description"
+    content="Criatividade, identidade e estratégia para marcas que desejam se destacar."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+
 <body>
 
-    <header class="main-header">
-        <nav class="navbar container">
-            <a href="#" class="nav-logo">Branding Landing</a>
-            
-            <div class="nav-menu">
-                <ul class="nav-list">
-                    <li><a href="#hero" class="nav-link">Início</a></li>
-                    <li><a href="#journey" class="nav-link">Sobre</a></li>
-                    <li><a href="#features" class="nav-link">Serviços</a></li>
-                    <li><a href="#cta-final" class="nav-link">Contato</a></li>
-                </ul>
-                <form class="search-form" onsubmit="return false;">
-                    <input type="search" placeholder="Pesquisar..." class="search-input">
-                    <button type="submit" class="search-button">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                    </button>
-                </form>
-            </div>
-            
-            <div class="nav-toggle" id="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-    </header>
+  <!-- ==================================================
+       BIBLIOTECA DE ÍCONES SVG INLINE
+  ================================================== -->
 
-    <a href="https://wa.me/5594992173050" class="whatsapp-button" target="_blank" aria-label="Fale Conosco pelo WhatsApp">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="white">
-            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
-        </svg>
-    </a>
+  <svg
+    class="svg-library"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    focusable="false"
+  >
 
-    <main>
-        <section class="hero" id="hero">
-            <img src="shape1.png" alt="Forma abstrata no fundo" class="hero-background-element">
-            <div class="container hero-content">
-                <h1 class="animate-on-scroll">
-                    <span class="main-title-part highlight-text">Sua marca em DESTAQUE!</span>
-                    <span class="subtitle-part">Resultados em Evidência</span>
-                </h1>
-                <p class="animate-on-scroll" data-delay="100">
-                    Por <strong>Jonas Guinami</strong>. Criamos landing pages que unem <span class="highlight-text">design de impacto e estratégia de conversão</span> para posicionar sua marca no topo.
-                </p>
-                <a href="#features" class="cta-button animate-on-scroll" data-delay="200">
-                    Conheça os Serviços
-                </a>
-            </div>
-        </section>
+    <symbol id="icon-brand" viewBox="0 0 40 40">
+      <path
+        d="M20 3 37 20 20 37 3 20Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+      />
+      <path
+        d="M20 10 30 20 20 30 10 20Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      />
+      <path d="m20 15 5 5-5 5-5-5Z" fill="currentColor"/>
+    </symbol>
 
-        <section id="journey" class="journey-section">
-            <div class="container">
-                <div class="text-content animate-on-scroll">
-                    <h2>Do Potencial ao Protagonismo.</h2>
-                    <p>Muitos profissionais incríveis se perdem no ruído digital. A sua expertise merece uma vitrine à altura, uma página que não apenas informa, mas <span class="highlight-text">convence e cativa</span>. É frustrante ver seu potencial limitado por uma presença online genérica.</p>
-                </div>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path
+        d="M4 12h16m-7-7 7 7-7 7"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </symbol>
 
-                <div class="gif-wrapper animate-on-scroll">
-                    <img src="celular.gif" alt="Demonstração de landing page responsiva" class="journey-gif">
-                </div>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+      <path
+        d="M7 17 17 7M8 7h9v9"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </symbol>
 
-                <div class="text-content animate-on-scroll">
-                    <h2>Nós Criamos a Sua Vitrine Estratégica.</h2>
-                    <p>Meu nome é <strong>Jonas Guinami</strong>, e minha missão é transformar sua presença digital. Através da Branding Landing, construímos páginas que são <span class="highlight-text">verdadeiras máquinas de gerar autoridade e clientes</span>, garantindo que sua primeira impressão seja inesquecível.</p>
-                </div>
-                
-                <div class="gif-wrapper animate-on-scroll">
-                    <img src="shape2.gif" alt="Forma abstrata animada" class="journey-gif">
-                </div>
-            </div>
-        </section>
+    <symbol id="icon-down" viewBox="0 0 24 24">
+      <path
+        d="M12 4v16m-7-7 7 7 7-7"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </symbol>
 
-        <section id="features" class="features-section">
-            <div class="container">
-                <h2 class="animate-on-scroll">A Arquitetura do Sucesso Digital</h2>
-                <div class="feature-grid">
-                    <div class="feature-card animate-on-scroll">
-                        <img src="https://icongr.am/feather/eye.svg?size=96&color=ffffff" alt="Design de Impacto" class="card-svg">
-                        <h3>Design de Impacto</h3>
-                        <p>Visuais modernos e alinhados à sua marca para gerar <span class="highlight-text">credibilidade instantânea</span>.</p>
-                    </div>
-                    <div class="feature-card animate-on-scroll" data-delay="100">
-                        <img src="https://icongr.am/feather/book-open.svg?size=96&color=ffffff" alt="Copywriting Persuasivo" class="card-svg">
-                        <h3>Copywriting Persuasivo</h3>
-                        <p>Textos que conectam com seu público e os guiam de forma clara <span class="highlight-text">até a ação</span>.</p>
-                    </div>
-                    <div class="feature-card animate-on-scroll" data-delay="200">
-                        <img src="https://icongr.am/feather/target.svg?size=96&color=ffffff" alt="SEO e Performance" class="card-svg">
-                        <h3>SEO e Performance</h3>
-                        <p>Otimização para o Google e carregamento rápido para <span class="highlight-text">não perder nenhum cliente</span>.</p>
-                    </div>
-                </div>
-            </div>
-        </section> <img src="shape3.png" alt="Elemento de design abstrato de transição" class="middle-shape">
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle
+        cx="12"
+        cy="12"
+        r="4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <path
+        d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    </symbol>
 
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path
+        d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+    </symbol>
 
-        <section id="cta-final" class="cta-final-section">
-            <div class="container">
-                <h2 class="animate-on-scroll">Pronto para Elevar sua Marca?</h2>
-                <p class="animate-on-scroll" data-delay="100">Preencha seu nome e Instagram para um atendimento personalizado. Vamos conversar sobre como podemos impulsionar seu negócio.</p>
-                
-                <form class="cta-form animate-on-scroll" data-delay="200">
-                    <div class="form-inputs-wrapper">
-                        <input type="text" id="userName" name="name" class="form-input" placeholder="Seu nome completo" required>
-                        <input type="text" id="userInsta" name="instagram" class="form-input" placeholder="Seu @instagram" required>
-                    </div>
-                    <a href="#" id="whatsapp-submit-button" class="cta-button">
-                        Fale com o Consultor
-                    </a>
-                </form>
-            </div>
-        </section>
-    </main>
-    
-    <footer>
-        <div class="container">
-            <p class="logo">Branding Landing</p>
-            <p>Impacto Digital Estratégico.</p>
-            <p>&copy; <span id="current-year"></span> Branding Landing | Criado por <strong>Jonas Guinami</strong>.</p>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path
+        d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+    </symbol>
+
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path
+        d="m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+    </symbol>
+
+    <symbol id="icon-target" viewBox="0 0 24 24">
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-layers" viewBox="0 0 24 24">
+      <path
+        d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </symbol>
+
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect
+        x="3"
+        y="3"
+        width="7"
+        height="7"
+        rx="1.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <rect
+        x="14"
+        y="3"
+        width="7"
+        height="7"
+        rx="1.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <rect
+        x="3"
+        y="14"
+        width="7"
+        height="7"
+        rx="1.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <rect
+        x="14"
+        y="14"
+        width="7"
+        height="7"
+        rx="1.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+    </symbol>
+
+    <symbol id="icon-chat" viewBox="0 0 24 24">
+      <path
+        d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 4 8 8 0 0 1 20 11.5Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M8 12h8"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    </symbol>
+
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <path
+        d="m8 12 2.5 2.5L16 9"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </symbol>
+
+    <symbol id="icon-layout" viewBox="0 0 24 24">
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="2"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <path
+        d="M3 9h18M9 9v12"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+    </symbol>
+
+    <symbol id="icon-trending" viewBox="0 0 24 24">
+      <path
+        d="m3 17 6-6 4 4 8-8M15 7h6v6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </symbol>
+
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <circle
+        cx="17.5"
+        cy="6.5"
+        r="1.1"
+        fill="currentColor"
+      />
+    </symbol>
+
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path
+        d="M5 5 19 19M19 5 5 19"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </symbol>
+
+    <symbol id="icon-package" viewBox="0 0 24 24">
+      <rect
+        x="3"
+        y="6"
+        width="18"
+        height="15"
+        rx="2"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <path
+        d="M3 11h18M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M12 11v10"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </symbol>
+
+  </svg>
+
+  <!-- Barra de progresso -->
+  <div
+    class="scroll-progress"
+    id="scrollProgress"
+    aria-hidden="true"
+  ></div>
+
+  <a href="#main" class="skip-link">
+    Ir para o conteúdo
+  </a>
+
+  <!-- ==================================================
+       HEADER FLUTUANTE
+  ================================================== -->
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-shell">
+
+      <a
+        class="brand"
+        href="#inicio"
+        aria-label="Landing Branding, voltar ao início"
+      >
+        <span class="brand-icon">
+          <svg aria-hidden="true">
+            <use href="#icon-brand"></use>
+          </svg>
+        </span>
+
+        <span class="brand-name">
+          Landing <strong>Branding</strong>
+        </span>
+
+        <span class="brand-period">.</span>
+      </a>
+
+      <nav
+        class="header-nav"
+        aria-label="Navegação principal"
+      >
+        <a class="header-link is-active" href="#inicio">
+          Início
+        </a>
+
+        <a class="header-link" href="#diferenciais">
+          Diferenciais
+        </a>
+
+        <a class="header-link" href="#metodo">
+          Método
+        </a>
+
+        <a class="header-link" href="#projetos">
+          Projetos
+        </a>
+
+        <a class="header-link" href="#pacotes">
+          Pacotes
+        </a>
+      </nav>
+
+      <div class="header-actions">
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Ativar tema claro"
+          aria-pressed="false"
+          title="Alternar tema"
+        >
+          <svg class="theme-sun" aria-hidden="true">
+            <use href="#icon-sun"></use>
+          </svg>
+
+          <svg class="theme-moon" aria-hidden="true">
+            <use href="#icon-moon"></use>
+          </svg>
+        </button>
+
+        <button
+          class="btn btn-primary header-cta"
+          type="button"
+          data-open-modal="quoteModal"
+          aria-label="Solicitar orçamento"
+        >
+          <span>Orçamento</span>
+
+          <svg aria-hidden="true">
+            <use href="#icon-arrow"></use>
+          </svg>
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================================================
+       CONTEÚDO PRINCIPAL
+  ================================================== -->
+
+  <main id="main">
+
+    <!-- ==================================================
+         HERO
+    ================================================== -->
+
+    <section class="section hero" id="inicio">
+
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+
+          <div class="eyebrow reveal">
+            <span class="eyebrow-dot"></span>
+            <span>
+              BRANDING, DESIGN E EXPERIÊNCIA DIGITAL
+            </span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            Sua marca merece
+            <span class="gradient-text">
+              ser impossível
+            </span>
+            de ignorar.
+          </h1>
+
+          <p class="hero-description reveal">
+            Criamos identidades e experiências digitais
+            que unem estratégia, estética e tecnologia
+            para transformar sua presença em novas oportunidades.
+          </p>
+
+          <div class="hero-actions reveal">
+
+            <button
+              type="button"
+              class="btn btn-primary btn-large"
+              data-open-modal="quoteModal"
+            >
+              Começar meu projeto
+
+              <svg aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg>
+            </button>
+
+            <a
+              href="#projetos"
+              class="btn btn-secondary btn-large"
+            >
+              Explorar projetos
+
+              <svg aria-hidden="true">
+                <use href="#icon-down"></use>
+              </svg>
+            </a>
+
+          </div>
+
+          <div class="hero-trust reveal">
+
+            <span class="trust-icon">
+              <svg aria-hidden="true">
+                <use href="#icon-check"></use>
+              </svg>
+            </span>
+
+            <span>
+              Atendimento personalizado e soluções
+              criadas para os objetivos da sua marca.
+            </span>
+
+          </div>
+
+          <div class="hero-keywords reveal">
+            <span>IDENTIDADE</span>
+            <span class="keyword-dot"></span>
+            <span>ESTRATÉGIA</span>
+            <span class="keyword-dot"></span>
+            <span>CONVERSÃO</span>
+          </div>
+
         </div>
-    </footer>
 
-    <script src="script.js"></script>
+        <div class="hero-media reveal">
+
+          <div class="media-frame hero-frame">
+
+            <div class="hero-art" aria-hidden="true">
+
+              <div class="hero-art-orb"></div>
+
+              <div class="hero-art-top">
+                <span>LANDING BRANDING / STUDIO</span>
+                <span>01 / VISUAL</span>
+              </div>
+
+              <div class="hero-art-center">
+
+                <span>
+                  IDEIAS QUE GANHAM FORMA
+                </span>
+
+                <strong>
+                  MAKE<br>
+                  IT <em>MATTER.</em>
+                </strong>
+
+                <span class="art-accent-line"></span>
+
+                <small>
+                  DESIGN COM INTENÇÃO
+                </small>
+
+              </div>
+
+              <div class="hero-art-bottom">
+                <span>BRAND IDENTITY</span>
+                <span>DIGITAL EXPERIENCE</span>
+              </div>
+
+            </div>
+
+            <img
+              class="media-image"
+              src="hero.png"
+              alt="Apresentação visual da Landing Branding"
+              width="1600"
+              height="1000"
+              fetchpriority="high"
+              decoding="async"
+            >
+
+          </div>
+
+          <div class="hero-floating-card">
+
+            <span class="floating-icon">
+              <svg aria-hidden="true">
+                <use href="#icon-spark"></use>
+              </svg>
+            </span>
+
+            <span>
+              <strong>Design com propósito</strong>
+              <small>
+                Experiências que comunicam valor
+              </small>
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="container hero-bottom reveal">
+        <span>LANDING BRANDING</span>
+        <span class="hero-divider"></span>
+        <span>CRIATIVIDADE COM DIREÇÃO</span>
+      </div>
+
+    </section>
+
+    <!-- ==================================================
+         DIFERENCIAIS
+    ================================================== -->
+
+    <section
+      class="section benefits-section"
+      id="diferenciais"
+    >
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="section-kicker">
+            <span class="kicker-line"></span>
+            01 / NOSSOS DIFERENCIAIS
+          </span>
+
+          <div class="heading-grid">
+
+            <h2>
+              Design bonito é bom.
+              <span>
+                Design estratégico é melhor.
+              </span>
+            </h2>
+
+            <p>
+              Cada decisão visual precisa ter um motivo.
+              Unimos criatividade, clareza e experiência
+              para construir marcas com personalidade.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="benefits-grid">
+
+          <article class="benefit-card reveal">
+
+            <div class="benefit-top">
+              <span class="feature-icon">
+                <svg aria-hidden="true">
+                  <use href="#icon-spark"></use>
+                </svg>
+              </span>
+
+              <span class="benefit-number">01</span>
+            </div>
+
+            <h3>Identidade que conecta</h3>
+
+            <p>
+              Linguagens visuais consistentes que
+              representam a personalidade e os valores
+              de cada marca.
+            </p>
+
+          </article>
+
+          <article class="benefit-card reveal">
+
+            <div class="benefit-top">
+              <span class="feature-icon">
+                <svg aria-hidden="true">
+                  <use href="#icon-layout"></use>
+                </svg>
+              </span>
+
+              <span class="benefit-number">02</span>
+            </div>
+
+            <h3>Experiências digitais</h3>
+
+            <p>
+              Interfaces modernas, responsivas e
+              intuitivas que valorizam sua proposta
+              de negócio.
+            </p>
+
+          </article>
+
+          <article class="benefit-card reveal">
+
+            <div class="benefit-top">
+              <span class="feature-icon">
+                <svg aria-hidden="true">
+                  <use href="#icon-target"></use>
+                </svg>
+              </span>
+
+              <span class="benefit-number">03</span>
+            </div>
+
+            <h3>Estratégia e direção</h3>
+
+            <p>
+              Soluções orientadas ao posicionamento,
+              ao público e aos objetivos de
+              comunicação da empresa.
+            </p>
+
+          </article>
+
+          <article class="benefit-card reveal">
+
+            <div class="benefit-top">
+              <span class="feature-icon">
+                <svg aria-hidden="true">
+                  <use href="#icon-trending"></use>
+                </svg>
+              </span>
+
+              <span class="benefit-number">04</span>
+            </div>
+
+            <h3>Foco em conversão</h3>
+
+            <p>
+              Hierarquia visual, navegação objetiva
+              e chamadas estratégicas que facilitam
+              o contato com sua marca.
+            </p>
+
+          </article>
+
+        </div>
+
+        <div class="benefits-bottom reveal">
+
+          <p>
+            A sua comunicação pode ser tão única
+            quanto o negócio que você construiu.
+          </p>
+
+          <button
+            type="button"
+            class="inline-action"
+            data-open-modal="quoteModal"
+          >
+            Conversar sobre minha marca
+
+            <svg aria-hidden="true">
+              <use href="#icon-arrow"></use>
+            </svg>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================================================
+         METODOLOGIA
+    ================================================== -->
+
+    <section
+      class="section method-section"
+      id="metodo"
+    >
+
+      <div class="container method-grid">
+
+        <div class="method-art reveal">
+
+          <div class="method-art-header">
+            <span>LANDING BRANDING / PROCESSO</span>
+
+            <svg aria-hidden="true">
+              <use href="#icon-arrow-up"></use>
+            </svg>
+          </div>
+
+          <div class="method-art-content">
+
+            <span class="method-art-kicker">
+              DA ESTRATÉGIA À EXPERIÊNCIA
+            </span>
+
+            <strong>
+              THINK.
+              <span>CREATE.</span>
+              CONNECT.
+            </strong>
+
+            <div class="method-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+          </div>
+
+          <div class="method-art-footer">
+            <span>INSIGHT</span>
+            <span>CONCEITO</span>
+            <span>RESULTADO</span>
+          </div>
+
+        </div>
+
+        <div class="method-copy">
+
+          <span class="section-kicker reveal">
+            <span class="kicker-line"></span>
+            02 / NOSSO PROCESSO
+          </span>
+
+          <h2 class="reveal">
+            Criatividade com
+            <span>direção e propósito.</span>
+          </h2>
+
+          <p class="method-description reveal">
+            Uma experiência marcante começa com
+            planejamento. Entendemos seu cenário,
+            definimos prioridades e transformamos
+            ideias em soluções digitais coerentes.
+          </p>
+
+          <div class="method-steps">
+
+            <article class="method-step reveal">
+              <span class="step-number">01</span>
+
+              <div>
+                <h3>Descoberta</h3>
+
+                <p>
+                  Identificamos objetivos, público,
+                  necessidades e oportunidades.
+                </p>
+              </div>
+            </article>
+
+            <article class="method-step reveal">
+              <span class="step-number">02</span>
+
+              <div>
+                <h3>Direção criativa</h3>
+
+                <p>
+                  Organizamos conceitos, referências
+                  e a identidade visual do projeto.
+                </p>
+              </div>
+            </article>
+
+            <article class="method-step reveal">
+              <span class="step-number">03</span>
+
+              <div>
+                <h3>Desenvolvimento</h3>
+
+                <p>
+                  Construímos e refinamos a experiência
+                  com atenção aos detalhes.
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+          <button
+            type="button"
+            class="inline-action reveal"
+            data-open-modal="quoteModal"
+          >
+            Quero iniciar meu projeto
+
+            <svg aria-hidden="true">
+              <use href="#icon-arrow"></use>
+            </svg>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================================================
+         PROJETOS
+    ================================================== -->
+
+    <section
+      class="section projects-section"
+      id="projetos"
+    >
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="section-kicker">
+            <span class="kicker-line"></span>
+            03 / UNIVERSO CRIATIVO
+          </span>
+
+          <div class="heading-grid">
+
+            <h2>
+              Ideias que saem
+              <span>do comum.</span>
+            </h2>
+
+            <p>
+              Um espaço para apresentar identidades,
+              interfaces, campanhas e experiências
+              visuais que expressam novas possibilidades.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- PROJETO 01 -->
+
+          <article class="project-card reveal">
+
+            <div class="media-frame project-media">
+
+              <div class="project-art art-one" aria-hidden="true">
+
+                <span class="art-overline">
+                  BRAND EXPERIENCE / 01
+                </span>
+
+                <strong>
+                  FORM<br>
+                  MEETS<br>
+                  <em>MEANING.</em>
+                </strong>
+
+                <span class="art-bottom-label">
+                  BRAND IDENTITY
+                </span>
+
+              </div>
+
+              <img
+                class="media-image"
+                src="projeto-01.jpg"
+                alt="Espaço para projeto de identidade visual"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <span class="project-tag">BRANDING</span>
+
+            </div>
+
+            <div class="project-info">
+
+              <div>
+                <span>IDENTIDADE VISUAL</span>
+                <h3>Marcas com personalidade</h3>
+              </div>
+
+              <span class="project-number">01</span>
+
+            </div>
+
+          </article>
+
+          <!-- PROJETO 02 -->
+
+          <article class="project-card reveal">
+
+            <div class="media-frame project-media">
+
+              <div class="project-art art-two" aria-hidden="true">
+
+                <span class="art-overline">
+                  DIGITAL EXPERIENCE / 02
+                </span>
+
+                <strong>
+                  MADE<br>
+                  TO <em>CLICK.</em>
+                </strong>
+
+                <span class="art-bottom-label">
+                  LANDING PAGES
+                </span>
+
+              </div>
+
+              <img
+                class="media-image"
+                src="projeto-02.jpg"
+                alt="Espaço para projeto de landing page"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <span class="project-tag">WEB DESIGN</span>
+
+            </div>
+
+            <div class="project-info">
+
+              <div>
+                <span>DESIGN DIGITAL</span>
+                <h3>Landing pages de impacto</h3>
+              </div>
+
+              <span class="project-number">02</span>
+
+            </div>
+
+          </article>
+
+          <!-- PROJETO 03 -->
+
+          <article class="project-card reveal">
+
+            <div class="media-frame project-media">
+
+              <div class="project-art art-three" aria-hidden="true">
+
+                <span class="art-overline">
+                  CREATIVE DIRECTION / 03
+                </span>
+
+                <strong>
+                  EVERY<br>
+                  DETAIL<br>
+                  <em>COUNTS.</em>
+                </strong>
+
+                <span class="art-bottom-label">
+                  VISUAL SYSTEM
+                </span>
+
+              </div>
+
+              <img
+                class="media-image"
+                src="projeto-03.jpg"
+                alt="Espaço para projeto de direção criativa"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <span class="project-tag">
+                DIREÇÃO CRIATIVA
+              </span>
+
+            </div>
+
+            <div class="project-info">
+
+              <div>
+                <span>CONCEITO VISUAL</span>
+                <h3>Detalhes que comunicam</h3>
+              </div>
+
+              <span class="project-number">03</span>
+
+            </div>
+
+          </article>
+
+          <!-- PROJETO 04 -->
+
+          <article class="project-card reveal">
+
+            <div class="media-frame project-media">
+
+              <div class="project-art art-four" aria-hidden="true">
+
+                <span class="art-overline">
+                  NEW PERSPECTIVES / 04
+                </span>
+
+                <strong>
+                  GO<br>
+                  <em>BEYOND.</em>
+                </strong>
+
+                <span class="art-bottom-label">
+                  CREATIVE CAMPAIGNS
+                </span>
+
+              </div>
+
+              <img
+                class="media-image"
+                src="projeto-04.jpg"
+                alt="Espaço para campanha visual de marca"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <span class="project-tag">CAMPANHAS</span>
+
+            </div>
+
+            <div class="project-info">
+
+              <div>
+                <span>COMUNICAÇÃO VISUAL</span>
+                <h3>Novas perspectivas</h3>
+              </div>
+
+              <span class="project-number">04</span>
+
+            </div>
+
+          </article>
+
+        </div>
+
+        <div class="projects-bottom reveal">
+
+          <p>
+            A próxima grande ideia pode começar
+            com a sua marca.
+          </p>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-open-modal="quoteModal"
+          >
+            Solicitar proposta
+
+            <svg aria-hidden="true">
+              <use href="#icon-arrow"></use>
+            </svg>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================================================
+         PACOTES
+         POSTAGENS EM DIAS ÚTEIS
+    ================================================== -->
+
+    <section
+      class="section packages-section"
+      id="pacotes"
+      aria-labelledby="packagesTitle"
+    >
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="section-kicker">
+            <span class="kicker-line"></span>
+            04 / PLANOS E SOLUÇÕES
+          </span>
+
+          <div class="heading-grid">
+
+            <h2 id="packagesTitle">
+              Planos de Impulsionamento
+              <span>e Posicionamento.</span>
+            </h2>
+
+            <p>
+              Escolha o pacote ideal para fortalecer
+              sua presença no Instagram, organizar
+              sua comunicação e conectar sua marca
+              a uma Landing Page.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="packages-grid">
+
+          <!-- ============================================
+               PACOTE START
+          ============================================= -->
+
+          <article class="package-card reveal">
+
+            <div class="package-heading">
+
+              <span class="package-category">
+                PRESENÇA INICIAL
+              </span>
+
+              <h3>Pacote Start</h3>
+
+              <p class="package-description">
+                Uma base estratégica para começar
+                a fortalecer sua presença digital.
+              </p>
+
+            </div>
+
+            <div class="package-price">
+
+              <span class="price-label">
+                INVESTIMENTO TOTAL
+              </span>
+
+              <div class="price-value">
+                <span class="price-currency">R$</span>
+                <strong>47</strong>
+                <span class="price-decimals">,00</span>
+              </div>
+
+              <span class="price-period">
+                1 Mês
+              </span>
+
+            </div>
+
+            <p class="package-billing">
+              Pagamento único para 1 mês de ativação intensa.
+            </p>
+
+            <div class="package-divider"></div>
+
+            <span class="package-includes">
+              O QUE ESTÁ INCLUSO
+            </span>
+
+            <ul class="package-features">
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  20 posts estratégicos no mês
+                  (1 post por dia útil, de segunda a sexta)
+                </span>
+              </li>
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  Otimização de bio e link de
+                  conversão no Instagram
+                </span>
+              </li>
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  Integração básica com Landing Page
+                </span>
+              </li>
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  Suporte direto via WhatsApp
+                </span>
+              </li>
+
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-secondary package-button"
+              data-open-modal="quoteModal"
+              data-package="Pacote Start - R$ 47,00 (1 Mês)"
+            >
+              Selecionar Pacote Start
+
+              <svg aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg>
+            </button>
+
+          </article>
+
+          <!-- ============================================
+               PACOTE CRESCIMENTO
+          ============================================= -->
+
+          <article
+            class="package-card package-featured reveal"
+            aria-label="Pacote Crescimento, mais escolhido"
+          >
+
+            <span class="package-badge">
+              MAIS ESCOLHIDO
+            </span>
+
+            <div class="package-heading">
+
+              <span class="package-category">
+                EVOLUÇÃO CONTÍNUA
+              </span>
+
+              <h3>Pacote Crescimento</h3>
+
+              <p class="package-description">
+                Comunicação consistente e presença
+                digital estruturada por mais tempo.
+              </p>
+
+            </div>
+
+            <div class="package-price">
+
+              <span class="price-label">
+                INVESTIMENTO TOTAL
+              </span>
+
+              <div class="price-value">
+                <span class="price-currency">R$</span>
+                <strong>147</strong>
+                <span class="price-decimals">,00</span>
+              </div>
+
+              <span class="price-period">
+                6 Meses
+              </span>
+
+            </div>
+
+            <p class="package-billing">
+              Presença diária e estrutura completa por 6 meses.
+            </p>
+
+            <div class="package-divider"></div>
+
+            <span class="package-includes">
+              O QUE ESTÁ INCLUSO
+            </span>
+
+            <ul class="package-features">
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  120 posts ao longo de 6 meses
+                  (1 post por dia útil, 5x por semana)
+                </span>
+              </li>
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  Landing Page profissional
+                  de alta conversão inclusa
+                </span>
+              </li>
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  Auxílio contínuo de engajamento
+                  e posicionamento
+                </span>
+              </li>
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  Ajustes estratégicos de perfil
+                  e chamada para ação
+                </span>
+              </li>
+
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-primary package-button"
+              data-open-modal="quoteModal"
+              data-package="Pacote Crescimento - R$ 147,00 (6 Meses)"
+            >
+              Selecionar Pacote Crescimento
+
+              <svg aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg>
+            </button>
+
+          </article>
+
+          <!-- ============================================
+               PACOTE AUTORIDADE
+          ============================================= -->
+
+          <article class="package-card reveal">
+
+            <div class="package-heading">
+
+              <span class="package-category">
+                POSICIONAMENTO AVANÇADO
+              </span>
+
+              <h3>Pacote Autoridade</h3>
+
+              <p class="package-description">
+                Acompanhamento estratégico de longo
+                prazo para fortalecer sua marca.
+              </p>
+
+            </div>
+
+            <div class="package-price">
+
+              <span class="price-label">
+                INVESTIMENTO TOTAL
+              </span>
+
+              <div class="price-value">
+                <span class="price-currency">R$</span>
+                <strong>297</strong>
+                <span class="price-decimals">,00</span>
+              </div>
+
+              <span class="price-period">
+                1 Ano
+              </span>
+
+            </div>
+
+            <p class="package-billing">
+              Acompanhamento anual completo (12 meses).
+            </p>
+
+            <div class="package-divider"></div>
+
+            <span class="package-includes">
+              O QUE ESTÁ INCLUSO
+            </span>
+
+            <ul class="package-features">
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  240 posts durante 1 ano inteiro
+                  (1 post por dia útil, 5x por semana)
+                </span>
+              </li>
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  Landing Page completa,
+                  personalizada e otimizada
+                </span>
+              </li>
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  Auxílio estratégico de engajamento
+                  e crescimento
+                </span>
+              </li>
+
+              <li>
+                <svg aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+
+                <span>
+                  Revisão periódica de métricas
+                  e suporte prioritário
+                </span>
+              </li>
+
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-secondary package-button"
+              data-open-modal="quoteModal"
+              data-package="Pacote Autoridade - R$ 297,00 (1 Ano)"
+            >
+              Selecionar Pacote Autoridade
+
+              <svg aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg>
+            </button>
+
+          </article>
+
+        </div>
+
+        <div class="packages-bottom reveal">
+
+          <p>
+            Precisa de uma solução diferente?
+            A Landing Branding também desenvolve
+            propostas personalizadas.
+          </p>
+
+          <button
+            type="button"
+            class="inline-action"
+            data-open-modal="quoteModal"
+            data-package="Projeto Personalizado"
+          >
+            Solicitar projeto personalizado
+
+            <svg aria-hidden="true">
+              <use href="#icon-arrow"></use>
+            </svg>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================================================
+         CTA FINAL
+    ================================================== -->
+
+    <section
+      class="section contact-section"
+      id="contato"
+    >
+
+      <div class="container">
+
+        <div class="contact-panel reveal">
+
+          <div class="contact-content">
+
+            <span class="contact-kicker">
+              05 / SEU PRÓXIMO PROJETO
+            </span>
+
+            <h2>
+              Sua marca pode
+              <span>ir muito além.</span>
+            </h2>
+
+            <p>
+              Vamos construir uma presença visual
+              que traduza suas ideias, destaque
+              seus diferenciais e inspire seu público.
+            </p>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-large contact-button"
+              data-open-modal="quoteModal"
+            >
+              Solicitar meu orçamento
+
+              <svg aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg>
+            </button>
+
+            <small>
+              Atendimento direto pelo WhatsApp
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================================================
+       RODAPÉ
+  ================================================== -->
+
+  <footer class="site-footer">
+
+    <div class="container footer-container">
+
+      <div class="footer-grid">
+
+        <div class="footer-main">
+
+          <a
+            href="#inicio"
+            class="brand footer-brand"
+            aria-label="Landing Branding, voltar ao início"
+          >
+
+            <span class="brand-icon">
+              <svg aria-hidden="true">
+                <use href="#icon-brand"></use>
+              </svg>
+            </span>
+
+            <span class="brand-name">
+              Landing <strong>Branding</strong>
+            </span>
+
+            <span class="brand-period">.</span>
+
+          </a>
+
+          <p>
+            Branding, design e experiências digitais
+            para marcas que desejam comunicar
+            com mais personalidade.
+          </p>
+
+          <div class="footer-social">
+
+            <a
+              class="instagram-link"
+              id="instagramLink"
+              href="https://www.instagram.com/landingbranding/?hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram oficial da Landing Branding"
+              title="Instagram"
+            >
+              <svg aria-hidden="true">
+                <use href="#icon-instagram"></use>
+              </svg>
+            </a>
+
+            <span>
+              ACOMPANHE NOSSO TRABALHO
+            </span>
+
+          </div>
+
+        </div>
+
+        <nav
+          class="footer-links"
+          aria-label="Navegação do rodapé"
+        >
+          <h3>NAVEGAÇÃO</h3>
+
+          <a href="#inicio">Início</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#metodo">Metodologia</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#pacotes">Pacotes</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="footer-links">
+
+          <h3>INFORMAÇÕES</h3>
+
+          <button
+            type="button"
+            data-open-modal="termsModal"
+          >
+            Termos de Uso
+          </button>
+
+          <button
+            type="button"
+            data-open-modal="privacyModal"
+          >
+            Política de Privacidade
+          </button>
+
+          <button
+            type="button"
+            data-open-modal="quoteModal"
+          >
+            Solicitar orçamento
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <span>
+          © <span id="currentYear">2026</span>
+          Landing Branding. Todos os direitos reservados.
+        </span>
+
+        <span>Design com propósito.</span>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- ==================================================
+       FLOATING DOCK
+       SEIS ÍCONES FIXOS COM SWIPE
+  ================================================== -->
+
+  <nav
+    class="floating-dock"
+    aria-label="Navegação rápida"
+  >
+
+    <div class="dock-shell" id="dockShell">
+
+      <div class="dock-track" id="dockTrack">
+
+        <span
+          class="dock-indicator"
+          id="dockIndicator"
+          aria-hidden="true"
+        ></span>
+
+        <a
+          class="dock-item is-active"
+          href="#inicio"
+          aria-label="Início"
+          aria-current="location"
+          title="Início"
+        >
+          <svg aria-hidden="true">
+            <use href="#icon-home"></use>
+          </svg>
+          <span>Início</span>
+        </a>
+
+        <a
+          class="dock-item"
+          href="#diferenciais"
+          aria-label="Diferenciais"
+          title="Diferenciais"
+        >
+          <svg aria-hidden="true">
+            <use href="#icon-spark"></use>
+          </svg>
+          <span>Vantagens</span>
+        </a>
+
+        <a
+          class="dock-item"
+          href="#metodo"
+          aria-label="Metodologia"
+          title="Metodologia"
+        >
+          <svg aria-hidden="true">
+            <use href="#icon-layers"></use>
+          </svg>
+          <span>Método</span>
+        </a>
+
+        <a
+          class="dock-item"
+          href="#projetos"
+          aria-label="Projetos"
+          title="Projetos"
+        >
+          <svg aria-hidden="true">
+            <use href="#icon-grid"></use>
+          </svg>
+          <span>Projetos</span>
+        </a>
+
+        <a
+          class="dock-item"
+          href="#pacotes"
+          aria-label="Pacotes"
+          title="Pacotes"
+        >
+          <svg aria-hidden="true">
+            <use href="#icon-package"></use>
+          </svg>
+          <span>Pacotes</span>
+        </a>
+
+        <a
+          class="dock-item"
+          href="#contato"
+          aria-label="Contato"
+          title="Contato"
+        >
+          <svg aria-hidden="true">
+            <use href="#icon-chat"></use>
+          </svg>
+          <span>Contato</span>
+        </a>
+
+      </div>
+
+      <span
+        class="dock-divider"
+        aria-hidden="true"
+      ></span>
+
+      <button
+        class="dock-cta"
+        type="button"
+        data-open-modal="quoteModal"
+        aria-label="Solicitar orçamento"
+        title="Solicitar orçamento"
+      >
+        <svg aria-hidden="true">
+          <use href="#icon-arrow"></use>
+        </svg>
+      </button>
+
+    </div>
+
+  </nav>
+
+  <!-- ==================================================
+       MODAL DE ORÇAMENTO
+  ================================================== -->
+
+  <dialog
+    class="modal quote-modal"
+    id="quoteModal"
+    aria-labelledby="quoteTitle"
+    aria-describedby="quoteDescription"
+  >
+
+    <div class="modal-panel">
+
+      <div class="modal-header">
+
+        <div>
+          <span class="modal-kicker">
+            VAMOS CONVERSAR
+          </span>
+
+          <h2 id="quoteTitle">
+            Seu projeto começa aqui.
+          </h2>
+        </div>
+
+        <button
+          class="modal-close"
+          type="button"
+          data-close-modal
+          aria-label="Fechar formulário"
+        >
+          <svg aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
+        </button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <p
+          class="modal-description"
+          id="quoteDescription"
+        >
+          Conte um pouco sobre sua ideia.
+          Vamos preparar sua solicitação para
+          atendimento no WhatsApp.
+        </p>
+
+        <form id="quoteForm" novalidate>
+
+          <div class="form-grid">
+
+            <!-- Nome -->
+
+            <div class="form-field">
+
+              <label for="fieldName">
+                Nome completo <span>*</span>
+              </label>
+
+              <input
+                id="fieldName"
+                name="name"
+                type="text"
+                placeholder="Como podemos chamar você?"
+                autocomplete="name"
+                minlength="3"
+                maxlength="100"
+                aria-describedby="errorName"
+                required
+              >
+
+              <small
+                class="field-error"
+                id="errorName"
+              ></small>
+
+            </div>
+
+            <!-- Empresa ou Instagram -->
+
+            <div class="form-field">
+
+              <label for="fieldCompany">
+                Empresa ou Instagram <span>*</span>
+              </label>
+
+              <input
+                id="fieldCompany"
+                name="company"
+                type="text"
+                placeholder="Nome da marca ou @perfil"
+                autocomplete="organization"
+                minlength="2"
+                maxlength="120"
+                aria-describedby="errorCompany"
+                required
+              >
+
+              <small
+                class="field-error"
+                id="errorCompany"
+              ></small>
+
+            </div>
+
+            <!-- Pacote escolhido -->
+
+            <div class="form-field">
+
+              <label for="fieldPackage">
+                Pacote escolhido <span>*</span>
+              </label>
+
+              <select
+                id="fieldPackage"
+                name="package"
+                aria-describedby="errorPackage"
+                required
+              >
+                <option value="">
+                  Selecione um pacote
+                </option>
+
+                <option value="Pacote Start - R$ 47,00 (1 Mês)">
+                  Pacote Start - R$ 47,00 (1 Mês)
+                </option>
+
+                <option value="Pacote Crescimento - R$ 147,00 (6 Meses)">
+                  Pacote Crescimento - R$ 147,00 (6 Meses)
+                </option>
+
+                <option value="Pacote Autoridade - R$ 297,00 (1 Ano)">
+                  Pacote Autoridade - R$ 297,00 (1 Ano)
+                </option>
+
+                <option value="Projeto Personalizado">
+                  Projeto Personalizado
+                </option>
+              </select>
+
+              <small
+                class="field-error"
+                id="errorPackage"
+              ></small>
+
+            </div>
+
+            <!-- Forma de pagamento -->
+
+<div class="form-field">
+
+  <label for="fieldPayment">
+    Forma de pagamento <span>*</span>
+  </label>
+
+  <select
+    id="fieldPayment"
+    name="payment"
+    aria-describedby="errorPayment"
+    required
+  >
+    <option value="">
+      Selecione a forma de pagamento
+    </option>
+
+    <option value="PIX">
+      PIX
+    </option>
+
+    <option value="Boleto bancário">
+      Boleto bancário
+    </option>
+
+    <option value="Cartão de crédito">
+      Cartão de crédito
+    </option>
+
+    <option value="Cartão de débito">
+      Cartão de débito
+    </option>
+  </select>
+
+  <small
+    class="field-error"
+    id="errorPayment"
+  ></small>
+
+</div>
+
+            <!-- Serviço ou Interesse -->
+
+            <div class="form-field">
+
+              <label for="fieldService">
+                Serviço ou interesse <span>*</span>
+              </label>
+
+              <select
+                id="fieldService"
+                name="service"
+                aria-describedby="errorService"
+                required
+              >
+                <option value="">
+                  Selecione uma opção
+                </option>
+
+                <option value="Identidade visual e branding">
+                  Identidade visual e branding
+                </option>
+
+                <option value="Landing page">
+                  Landing page
+                </option>
+
+                <option value="Branding e landing page">
+                  Branding e landing page
+                </option>
+
+                <option value="Direção criativa">
+                  Direção criativa
+                </option>
+
+                <option value="Outro projeto">
+                  Outro projeto
+                </option>
+              </select>
+
+              <small
+                class="field-error"
+                id="errorService"
+              ></small>
+
+            </div>
+
+            <!-- Cidade e Estado -->
+
+            <div class="form-field">
+
+              <label for="fieldCity">
+                Cidade e estado <span>*</span>
+              </label>
+
+              <input
+                id="fieldCity"
+                name="city"
+                type="text"
+                placeholder="Exemplo: Porto Alegre, RS"
+                autocomplete="address-level2"
+                minlength="3"
+                maxlength="120"
+                aria-describedby="errorCity"
+                required
+              >
+
+              <small
+                class="field-error"
+                id="errorCity"
+              ></small>
+
+            </div>
+
+          </div>
+
+          <p class="form-disclaimer">
+            Suas informações serão usadas para preparar
+            a mensagem de contato. Você poderá revisar
+            tudo no WhatsApp antes de enviar. Consulte a
+
+            <button
+              class="inline-legal"
+              type="button"
+              data-open-modal="privacyModal"
+            >
+              Política de Privacidade
+            </button>.
+          </p>
+
+          <p
+            class="form-status"
+            id="formStatus"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <a
+            class="whatsapp-fallback"
+            id="whatsappFallback"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            Abrir WhatsApp manualmente
+          </a>
+
+          <button
+            class="btn btn-primary form-submit"
+            type="submit"
+          >
+            Continuar no WhatsApp
+
+            <svg aria-hidden="true">
+              <use href="#icon-arrow"></use>
+            </svg>
+          </button>
+
+          <small class="form-footnote">
+            * Todos os campos são obrigatórios
+          </small>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+  <!-- ==================================================
+       MODAL DE TERMOS DE USO
+  ================================================== -->
+
+  <dialog
+    class="modal legal-modal"
+    id="termsModal"
+    aria-labelledby="termsTitle"
+  >
+
+    <div class="modal-panel">
+
+      <div class="modal-header">
+
+        <div>
+          <span class="modal-kicker">
+            INFORMAÇÕES LEGAIS
+          </span>
+
+          <h2 id="termsTitle">
+            Termos de Uso.
+          </h2>
+        </div>
+
+        <button
+          class="modal-close"
+          type="button"
+          data-close-modal
+          aria-label="Fechar termos de uso"
+        >
+          <svg aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
+        </button>
+
+      </div>
+
+      <div class="modal-body legal-content">
+
+        <p>
+          Estes termos apresentam as condições gerais
+          de utilização do site da Landing Branding.
+        </p>
+
+        <h3>1. Finalidade do site</h3>
+
+        <p>
+          O site possui finalidade institucional e comercial,
+          apresentando os serviços e canais de atendimento
+          disponibilizados pela Landing Branding.
+        </p>
+
+        <h3>2. Solicitação de propostas</h3>
+
+        <p>
+          O preenchimento de um formulário não representa
+          contratação automática. Valores, entregas e prazos
+          dependem de alinhamento e proposta específica.
+        </p>
+
+        <h3>3. Responsabilidades do visitante</h3>
+
+        <p>
+          O visitante deve fornecer informações verdadeiras,
+          utilizar os canais de contato de forma legítima
+          e respeitar os direitos de terceiros.
+        </p>
+
+        <h3>4. Propriedade intelectual</h3>
+
+        <p>
+          Identidades visuais, textos, imagens e demais conteúdos
+          podem estar protegidos por direitos de seus titulares.
+          A reprodução depende das autorizações aplicáveis.
+        </p>
+
+        <h3>5. Planos e modalidades</h3>
+
+        <p>
+          Os pacotes apresentados no site incluem
+          atividades e períodos específicos.
+          O escopo detalhado, os prazos de entrega
+          e as condições de contratação devem ser
+          confirmados antes da formalização da proposta.
+        </p>
+
+        <h3>6. Atualizações</h3>
+
+        <p>
+          Informações e condições poderão ser atualizadas
+          para refletir mudanças operacionais e comerciais.
+        </p>
+
+        <h3>7. Contato</h3>
+
+        <p>
+          Dúvidas sobre os serviços poderão ser encaminhadas
+          pelos canais de atendimento apresentados no site.
+        </p>
+
+        <p class="legal-note">
+          Este é um modelo inicial de Termos de Uso.
+          O documento deve ser revisado e adequado às
+          atividades reais da Landing Branding antes da publicação.
+        </p>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+  <!-- ==================================================
+       MODAL DE POLÍTICA DE PRIVACIDADE
+  ================================================== -->
+
+  <dialog
+    class="modal legal-modal"
+    id="privacyModal"
+    aria-labelledby="privacyTitle"
+  >
+
+    <div class="modal-panel">
+
+      <div class="modal-header">
+
+        <div>
+          <span class="modal-kicker">
+            PROTEÇÃO DE DADOS
+          </span>
+
+          <h2 id="privacyTitle">
+            Política de Privacidade.
+          </h2>
+        </div>
+
+        <button
+          class="modal-close"
+          type="button"
+          data-close-modal
+          aria-label="Fechar política de privacidade"
+        >
+          <svg aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
+        </button>
+
+      </div>
+
+      <div class="modal-body legal-content">
+
+        <p>
+          Esta política descreve o tratamento previsto
+          para as informações fornecidas no site
+          da Landing Branding.
+        </p>
+
+        <h3>1. Informações fornecidas</h3>
+
+        <p>
+          O formulário solicita nome completo, empresa
+          ou Instagram, pacote escolhido, serviço de interesse
+          e cidade e estado para preparar uma solicitação
+          de atendimento.
+        </p>
+
+        <h3>2. Finalidade das informações</h3>
+
+        <p>
+          Os dados informados são utilizados para organizar
+          o contato solicitado e contextualizar
+          o atendimento comercial.
+        </p>
+
+        <h3>3. Integração com WhatsApp</h3>
+
+        <p>
+          As informações são organizadas pelo navegador
+          e adicionadas ao link de abertura do WhatsApp.
+          A mensagem somente é enviada quando o visitante
+          confirma essa ação no serviço.
+        </p>
+
+        <h3>4. Armazenamento local</h3>
+
+        <p>
+          Esta versão estática não possui um servidor próprio
+          para receber as informações do formulário.
+          A preferência de tema é armazenada localmente
+          no navegador quando permitido.
+        </p>
+
+        <h3>5. Serviços externos</h3>
+
+        <p>
+          Google Fonts, Instagram e WhatsApp podem processar
+          informações técnicas conforme suas próprias
+          políticas de privacidade.
+        </p>
+
+        <h3>6. Direitos dos titulares</h3>
+
+        <p>
+          A versão definitiva deverá identificar o responsável
+          pelo tratamento dos dados e apresentar um canal
+          para solicitações relacionadas à privacidade,
+          conforme a legislação aplicável.
+        </p>
+
+        <h3>7. Atualizações</h3>
+
+        <p>
+          Esta política poderá ser modificada para refletir
+          alterações nas funcionalidades e nas práticas
+          de tratamento de dados.
+        </p>
+
+        <p class="legal-note">
+          Este documento é demonstrativo e deve ser adequado
+          à LGPD e às operações reais da Landing Branding
+          antes da publicação comercial.
+        </p>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
 </body>
 </html>
