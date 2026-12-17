@@ -1,20 +1,61 @@
 /* ==========================================================
    LANDING BRANDING
-   PERFORMANCE EDITION 3.2
-   JAVASCRIPT VANILLA
+   JAVASCRIPT VANILLA 5.0
 ========================================================== */
 
 (() => {
   "use strict";
 
   /* ========================================================
-     01. CONFIGURAÇÃO CENTRAL
+     01. EDIÇÃO RÁPIDA: PREÇOS E CUPONS DO INSTAGRAM
 
-     WhatsApp oficial da Landing Branding:
-     5551996618743
+     Para alterar preços, modifique PACKAGE_PRICES
+     e mantenha os mesmos textos no HTML.
 
-     Instagram oficial:
-     https://www.instagram.com/landingbranding/?hl=en
+     Para criar, editar ou desligar cupons:
+
+     active:
+       true = cupom ativo
+       false = cupom desativado
+
+     type:
+       "percent" = desconto em porcentagem
+       "fixed" = desconto em reais
+
+     value:
+       10 = 10% no tipo percent
+       20 = R$ 20 no tipo fixed
+
+     label:
+       Descrição breve da promoção.
+  ======================================================== */
+
+  const PACKAGE_PRICES = Object.freeze({
+    "Pacote Start - R$ 147,00 (1 mês)": 147,
+
+    "Pacote Crescimento - R$ 347,00 (2 meses + 7 dias)": 347,
+
+    "Pacote Autoridade - R$ 547,00 (3 meses)": 547
+  });
+
+  const COUPONS = Object.freeze({
+    INSTA10: {
+      active: true,
+      type: "percent",
+      value: 10,
+      label: "10% OFF exclusivo do Instagram"
+    },
+
+    PRIMEIRO20: {
+      active: false,
+      type: "fixed",
+      value: 20,
+      label: "R$ 20,00 de desconto na primeira contratação"
+    }
+  });
+
+  /* ========================================================
+     02. CONFIGURAÇÃO CENTRAL
   ======================================================== */
 
   const CONFIG = Object.freeze({
@@ -27,21 +68,87 @@
 
     themeStorage: "landing-branding-theme",
 
-    services: [
-      "Identidade visual e branding",
-      "Landing page",
-      "Branding e landing page",
-      "Direção criativa",
-      "Outro projeto"
-    ],
+    dragThreshold: 7,
 
-    swipeThreshold: 30,
+    navigationLockDuration: 1500,
 
-    dragClickThreshold: 8
+    clickSuppressionDuration: 650
   });
 
   /* ========================================================
-     02. UTILITÁRIOS
+     03. DADOS DOS CONCEITOS DE PROJETOS
+
+     Cada chave corresponde ao data-project
+     do botão Ver detalhes no HTML.
+  ======================================================== */
+
+  const PROJECTS = Object.freeze({
+    identidade: {
+      category: "IDENTIDADE VISUAL",
+
+      title: "Marcas com personalidade",
+
+      description:
+        "Um conceito de construção de marca que trabalha " +
+        "tipografia, cores, composição e consistência visual " +
+        "para expressar uma identidade reconhecível.",
+
+      goal:
+        "Criar uma linguagem visual alinhada ao posicionamento " +
+        "do negócio, facilitando o reconhecimento da marca " +
+        "em diferentes pontos de contato."
+    },
+
+    landing: {
+      category: "DESIGN DIGITAL",
+
+      title: "Landing pages de impacto",
+
+      description:
+        "Uma abordagem de interface que organiza informações, " +
+        "benefícios, elementos visuais e chamadas para ação " +
+        "em uma experiência digital responsiva.",
+
+      goal:
+        "Apresentar uma proposta com clareza e facilitar " +
+        "o caminho do visitante até o contato comercial."
+    },
+
+    direcao: {
+      category: "CONCEITO VISUAL",
+
+      title: "Detalhes que comunicam",
+
+      description:
+        "Um conceito de direção criativa voltado à coerência " +
+        "entre elementos gráficos, conteúdo e personalidade " +
+        "da comunicação.",
+
+      goal:
+        "Manter consistência visual em diferentes materiais " +
+        "e fortalecer a percepção de profissionalismo " +
+        "da marca."
+    },
+
+    campanhas: {
+      category: "COMUNICAÇÃO VISUAL",
+
+      title: "Novas perspectivas",
+
+      description:
+        "Uma proposta de campanha orientada a mensagens " +
+        "objetivas, identidade visual marcante " +
+        "e presença digital.",
+
+      goal:
+        "Organizar conceitos criativos que ajudem " +
+        "a destacar diferenciais e manter a comunicação " +
+        "da marca relevante."
+    }
+  });
+
+  /* ========================================================
+     04. UTILITÁRIOS
   ======================================================== */
 
   const $ = (selector, root = document) => {
@@ -54,12 +161,12 @@
     );
   };
 
-  const clamp = (value, minimum, maximum) => {
+  function clamp(value, minimum, maximum) {
     return Math.min(
       Math.max(value, minimum),
       maximum
     );
-  };
+  }
 
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -71,8 +178,33 @@
       : "smooth";
   }
 
+  function normalizeCoupon(value) {
+    return String(value || "")
+      .trim()
+      .toUpperCase();
+  }
+
+  const currencyFormatter = new Intl.NumberFormat(
+    "pt-BR",
+    {
+      style: "currency",
+      currency: "BRL"
+    }
+  );
+
+  function formatCurrency(value) {
+    return currencyFormatter.format(value);
+  }
+
+  function hasOwn(object, key) {
+    return Object.prototype.hasOwnProperty.call(
+      object,
+      key
+    );
+  }
+
   /* ========================================================
-     03. CONTEÚDO DINÂMICO
+     05. CONTEÚDO DINÂMICO
   ======================================================== */
 
   function setupContent() {
@@ -83,27 +215,6 @@
         new Date().getFullYear()
       );
     }
-
-    /* Configurar serviços disponíveis */
-
-    const select = $("#fieldService");
-
-    if (select && CONFIG.services.length) {
-      select.replaceChildren(
-        new Option(
-          "Selecione uma opção",
-          ""
-        )
-      );
-
-      CONFIG.services.forEach((service) => {
-        select.add(
-          new Option(service, service)
-        );
-      });
-    }
-
-    /* Configurar Instagram oficial */
 
     const instagram = $("#instagramLink");
 
@@ -126,7 +237,7 @@
         }
       } catch (error) {
         console.warn(
-          "Configure uma URL válida do Instagram."
+          "A URL do Instagram não é válida."
         );
       }
     }
@@ -136,7 +247,7 @@
   }
 
   /* ========================================================
-     04. TEMA CLARO E ESCURO
+     06. TEMA CLARO E ESCURO
   ======================================================== */
 
   function setupTheme() {
@@ -208,32 +319,31 @@
           );
         }
       }
+
+      window.dispatchEvent(
+        new CustomEvent(
+          "landingbranding:themechange"
+        )
+      );
     }
 
-    /* Aplicar tema inicial */
-
     applyTheme(savedTheme);
-
-    /* Alternância pelo botão */
 
     toggle?.addEventListener(
       "click",
       () => {
-        const next =
+        const nextTheme =
           root.dataset.theme === "dark"
             ? "light"
             : "dark";
 
-        applyTheme(next, true);
+        applyTheme(nextTheme, true);
       }
     );
   }
 
   /* ========================================================
-     05. IMAGENS COM FALLBACK
-
-     As imagens são opcionais e carregadas
-     diretamente da pasta principal.
+     07. IMAGENS COM FALLBACK
   ======================================================== */
 
   function setupImages() {
@@ -242,7 +352,9 @@
         ".media-frame"
       );
 
-      if (!frame) return;
+      if (!frame) {
+        return;
+      }
 
       function updateImage() {
         const loaded =
@@ -270,10 +382,7 @@
   }
 
   /* ========================================================
-     06. ANIMAÇÕES BIDIRECIONAIS
-
-     O observer adiciona a classe quando o
-     elemento entra na tela e remove ao sair.
+     08. REVEAL BIDIRECIONAL
   ======================================================== */
 
   function setupRevealAnimations() {
@@ -316,15 +425,16 @@
   }
 
   /* ========================================================
-     07. NAVEGAÇÃO E PROGRESSO
+     09. NAVEGAÇÃO E DOCK
 
-     Um único requestAnimationFrame sincroniza:
-     - Barra de progresso
-     - Header
-     - ScrollSpy
-     - Indicador do dock
-
-     O indicador utiliza somente transform.
+     Arquitetura:
+     PointerEvents
+     Pointer Capture
+     Snap por proximidade
+     is-preview
+     ScrollSpy
+     Trava programática
+     Refresh de geometria
   ======================================================== */
 
   function setupNavigation() {
@@ -332,118 +442,254 @@
 
     const header = $("#siteHeader");
 
-    const dock = $("#dockShell");
+    const dock = $("#dock");
 
-    const track = $("#dockTrack");
+    const track = $("#dock-track");
 
-    const indicator = $("#dockIndicator");
-
-    const dockItems = track
-      ? $$(".dock-item", track)
-      : [];
+    const indicator = $("#dock-indicator");
 
     const headerLinks = $$(".header-link");
 
-    /* Seis seções da página */
+    if (!dock || !track || !indicator) {
+      console.warn(
+        "A estrutura do dock não foi encontrada."
+      );
 
-    const sectionIds = [
-      "inicio",
-      "diferenciais",
-      "metodo",
-      "projetos",
-      "pacotes",
-      "contato"
-    ];
+      return;
+    }
 
-    const sections = sectionIds
-      .map((id) => {
-        return document.getElementById(id);
-      })
-      .filter(Boolean);
+    /* ----------------------------------------------------
+       A. IDENTIFICAR SEÇÕES
+    ---------------------------------------------------- */
 
-    const sectionPositions = [];
+    const items = $$(".dock__item", track);
+
+    if (!items.length) {
+      return;
+    }
+
+    const sectionIds = items.map((item) => {
+      return item.dataset.target;
+    });
+
+    const sections = sectionIds.map((id) => {
+      return document.getElementById(id);
+    });
+
+    if (
+      sections.some((section) => !section)
+    ) {
+      console.error(
+        "Há um data-target sem seção correspondente."
+      );
+
+      return;
+    }
+
+    /* ----------------------------------------------------
+       B. ESTADO
+    ---------------------------------------------------- */
 
     let activeIndex = 0;
 
-    let pendingIndex = null;
+    let previewIndex = null;
 
-    let navigationTimer = null;
+    let pointerState = null;
 
-    let frameScheduled = false;
+    let pointerFrame = 0;
 
-    let maxScroll = 0;
+    let scrollFrame = 0;
 
-    let mouseState = null;
+    let measureFrame = 0;
 
-    let touchState = null;
+    let dockRefreshFrame = 0;
 
     let suppressClickUntil = 0;
 
+    let navigationLock = null;
+
+    let navigationLockTimer = null;
+
+    let navigationSequence = 0;
+
+    let maxScroll = 0;
+
+    let sectionPositions = [];
+
+    let itemGeometry = [];
+
+    let indicatorWidth = 0;
+
+    let proposedIndicatorX = 0;
+
     /* ----------------------------------------------------
-       A. MEDIR POSIÇÕES DAS SEÇÕES
+       C. VISIBILIDADE DO DOCK
     ---------------------------------------------------- */
 
-    function measureSections() {
-      sectionPositions.length = 0;
+    function isDockVisible() {
+      if (
+        dock.hidden ||
+        track.hidden
+      ) {
+        return false;
+      }
 
-      sections.forEach((section) => {
-        const top =
-          section.getBoundingClientRect().top +
-          window.scrollY;
+      if (
+        dock.getClientRects().length === 0 ||
+        track.getClientRects().length === 0
+      ) {
+        return false;
+      }
 
-        sectionPositions.push(top);
-      });
-
-      maxScroll = Math.max(
-        0,
-        document.documentElement.scrollHeight -
-          window.innerHeight
+      return (
+        dock.offsetWidth > 0 &&
+        track.offsetWidth > 0
       );
     }
 
     /* ----------------------------------------------------
-       B. PROGRESSO DE SCROLL
-
-       Atualização exclusiva por transform.
+       D. GEOMETRIA REAL DOS BOTÕES
     ---------------------------------------------------- */
 
-    function updateProgress() {
-      if (!progress) return;
+    function readDockGeometry() {
+      if (!isDockVisible()) {
+        return false;
+      }
 
-      const ratio = maxScroll > 0
-        ? clamp(
-            window.scrollY / maxScroll,
-            0,
-            1
-          )
-        : 0;
+      const geometry = items.map((item) => {
+        const left = item.offsetLeft;
 
-      progress.style.transform =
-        `scaleX(${ratio})`;
+        const width = item.offsetWidth;
+
+        return {
+          left,
+          width,
+          center: left + width / 2
+        };
+      });
+
+      if (
+        geometry.some((item) => {
+          return item.width <= 0;
+        })
+      ) {
+        return false;
+      }
+
+      itemGeometry = geometry;
+
+      return true;
     }
 
     /* ----------------------------------------------------
-       C. INDICADOR DO DOCK
-
-       Cada posição equivale à largura fixa
-       de um dos seis itens.
+       E. POSICIONAMENTO DO INDICADOR
     ---------------------------------------------------- */
 
-    function moveIndicator(index) {
-      if (!indicator || !track) {
+    function placeIndicator(index) {
+      const geometry = itemGeometry[index];
+
+      if (!geometry) {
         return;
       }
 
-      const offset = index * 100;
+      indicatorWidth = geometry.width;
+
+      indicator.style.width =
+        `${geometry.width}px`;
 
       indicator.style.transform =
-        `translate3d(${offset}%, 0, 0)`;
+        `translate3d(${geometry.left}px, 0, 0)`;
 
-      track.classList.add("is-ready");
+      dock.classList.add(
+        "is-ready"
+      );
+    }
+
+    function moveIndicatorToX(x) {
+      indicator.style.transform =
+        `translate3d(${x}px, 0, 0)`;
     }
 
     /* ----------------------------------------------------
-       D. ATUALIZAR ÍCONES E LINKS
+       F. ÍNDICE MAIS PRÓXIMO
+    ---------------------------------------------------- */
+
+    function nearestIndexToCenter(centerX) {
+      if (!itemGeometry.length) {
+        return activeIndex;
+      }
+
+      let closestIndex = 0;
+
+      let smallestDistance = Infinity;
+
+      itemGeometry.forEach(
+        (geometry, index) => {
+          const distance = Math.abs(
+            geometry.center - centerX
+          );
+
+          if (distance < smallestDistance) {
+            smallestDistance = distance;
+
+            closestIndex = index;
+          }
+        }
+      );
+
+      return closestIndex;
+    }
+
+    function nearestIndexToX(x) {
+      return nearestIndexToCenter(
+        x + indicatorWidth / 2
+      );
+    }
+
+    /* ----------------------------------------------------
+       G. LIMITES
+    ---------------------------------------------------- */
+
+    function clampIndicatorX(x) {
+      if (!itemGeometry.length) {
+        return x;
+      }
+
+      const first =
+        itemGeometry[0];
+
+      const last =
+        itemGeometry[itemGeometry.length - 1];
+
+      return clamp(
+        x,
+        first.left,
+        last.left
+      );
+    }
+
+    /* ----------------------------------------------------
+       H. PRÉVIA VISUAL
+    ---------------------------------------------------- */
+
+    function setPreview(index) {
+      previewIndex = index;
+
+      items.forEach((item, itemIndex) => {
+        item.classList.toggle(
+          "is-preview",
+          index !== null &&
+            itemIndex === index
+        );
+      });
+    }
+
+    function clearPreview() {
+      setPreview(null);
+    }
+
+    /* ----------------------------------------------------
+       I. ESTADO ATIVO
     ---------------------------------------------------- */
 
     function setActive(
@@ -453,7 +699,7 @@
       const next = clamp(
         index,
         0,
-        sections.length - 1
+        items.length - 1
       );
 
       if (
@@ -465,35 +711,29 @@
 
       activeIndex = next;
 
-      const currentId =
-        sections[next]?.id;
+      items.forEach((item, itemIndex) => {
+        const selected =
+          itemIndex === next;
 
-      if (!currentId) {
-        return;
-      }
+        item.classList.toggle(
+          "is-active",
+          selected
+        );
 
-      dockItems.forEach(
-        (item, itemIndex) => {
-          const selected =
-            itemIndex === next;
-
-          item.classList.toggle(
-            "is-active",
-            selected
+        if (selected) {
+          item.setAttribute(
+            "aria-current",
+            "page"
           );
-
-          if (selected) {
-            item.setAttribute(
-              "aria-current",
-              "location"
-            );
-          } else {
-            item.removeAttribute(
-              "aria-current"
-            );
-          }
+        } else {
+          item.removeAttribute(
+            "aria-current"
+          );
         }
-      );
+      });
+
+      const currentId =
+        sectionIds[next];
 
       headerLinks.forEach((link) => {
         const selected =
@@ -516,14 +756,83 @@
         }
       });
 
-      moveIndicator(next);
+      if (!pointerState?.dragging) {
+        placeIndicator(next);
+      }
     }
 
     /* ----------------------------------------------------
-       E. IDENTIFICAR SEÇÃO PELO SCROLL
+       J. RECALIBRAÇÃO
     ---------------------------------------------------- */
 
-    function findActiveIndex() {
+    function refreshDock() {
+      if (!isDockVisible()) {
+        return false;
+      }
+
+      if (!readDockGeometry()) {
+        return false;
+      }
+
+      if (pointerState?.dragging) {
+        return true;
+      }
+
+      placeIndicator(activeIndex);
+
+      return true;
+    }
+
+    function scheduleRefreshDock() {
+      if (dockRefreshFrame) {
+        return;
+      }
+
+      dockRefreshFrame =
+        requestAnimationFrame(() => {
+          dockRefreshFrame = 0;
+
+          refreshDock();
+        });
+    }
+
+    window.refreshDock =
+      refreshDock;
+
+    window.addEventListener(
+      "landingbranding:login-success",
+      scheduleRefreshDock
+    );
+
+    window.addEventListener(
+      "landingbranding:themechange",
+      scheduleRefreshDock
+    );
+
+    /* ----------------------------------------------------
+       K. MEDIR SEÇÕES
+    ---------------------------------------------------- */
+
+    function measureSections() {
+      sectionPositions = sections.map((section) => {
+        return (
+          section.getBoundingClientRect().top +
+          window.scrollY
+        );
+      });
+
+      maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight -
+          window.innerHeight
+      );
+    }
+
+    /* ----------------------------------------------------
+       L. SCROLLSPY
+    ---------------------------------------------------- */
+
+    function findScrollIndex() {
       const reference =
         window.scrollY +
         Math.min(
@@ -555,11 +864,33 @@
     }
 
     /* ----------------------------------------------------
-       F. ATUALIZAÇÃO POR FRAME
+       M. PROGRESSO DE SCROLL
     ---------------------------------------------------- */
 
-    function updateFrame() {
-      frameScheduled = false;
+    function updateProgress() {
+      if (!progress) {
+        return;
+      }
+
+      const ratio =
+        maxScroll > 0
+          ? clamp(
+              window.scrollY / maxScroll,
+              0,
+              1
+            )
+          : 0;
+
+      progress.style.transform =
+        `scaleX(${ratio})`;
+    }
+
+    /* ----------------------------------------------------
+       N. ATUALIZAÇÃO POR FRAME
+    ---------------------------------------------------- */
+
+    function updateScrollFrame() {
+      scrollFrame = 0;
 
       updateProgress();
 
@@ -568,167 +899,608 @@
         window.scrollY > 35
       );
 
-      if (pendingIndex !== null) {
+      if (navigationLock !== null) {
         return;
       }
 
-      setActive(findActiveIndex());
-    }
-
-    function scheduleFrame() {
-      if (frameScheduled) {
+      if (pointerState?.dragging) {
         return;
       }
 
-      frameScheduled = true;
-
-      requestAnimationFrame(
-        updateFrame
+      setActive(
+        findScrollIndex()
       );
     }
 
-    /* ----------------------------------------------------
-       G. FINALIZAR NAVEGAÇÃO PROGRAMÁTICA
-    ---------------------------------------------------- */
-
-    function finishNavigation() {
-      if (navigationTimer !== null) {
-        clearTimeout(
-          navigationTimer
-        );
-
-        navigationTimer = null;
+    function scheduleScrollFrame() {
+      if (scrollFrame) {
+        return;
       }
 
-      pendingIndex = null;
-
-      scheduleFrame();
+      scrollFrame =
+        requestAnimationFrame(
+          updateScrollFrame
+        );
     }
 
     /* ----------------------------------------------------
-       H. NAVEGAR PARA UMA SEÇÃO
+       O. LIBERAR TRAVA
     ---------------------------------------------------- */
 
-    function navigateTo(index) {
-      const targetIndex = clamp(
+    function releaseNavigationLock(sequence) {
+      if (
+        navigationLock === null ||
+        navigationLock.sequence !== sequence
+      ) {
+        return;
+      }
+
+      navigationLock = null;
+
+      if (navigationLockTimer !== null) {
+        clearTimeout(
+          navigationLockTimer
+        );
+
+        navigationLockTimer = null;
+      }
+
+      scheduleScrollFrame();
+    }
+
+    function finishNavigationIfReached() {
+      if (navigationLock === null) {
+        return;
+      }
+
+      const lock =
+        navigationLock;
+
+      const section =
+        sections[lock.index];
+
+      if (!section) {
+        releaseNavigationLock(
+          lock.sequence
+        );
+
+        return;
+      }
+
+      const offset = parseFloat(
+        getComputedStyle(
+          document.documentElement
+        ).getPropertyValue(
+          "--header-offset"
+        )
+      ) || 110;
+
+      const sectionTop =
+        section.getBoundingClientRect().top;
+
+      const nearTarget =
+        Math.abs(sectionTop - offset) <= 28;
+
+      const atDocumentEnd =
+        maxScroll - window.scrollY <= 8;
+
+      if (
+        nearTarget ||
+        (
+          atDocumentEnd &&
+          lock.index === sections.length - 1
+        )
+      ) {
+        releaseNavigationLock(
+          lock.sequence
+        );
+      }
+    }
+
+    /* ----------------------------------------------------
+       P. NAVEGAÇÃO PROGRAMÁTICA
+    ---------------------------------------------------- */
+
+    function navigateTo(
+      index,
+      updateHash = true
+    ) {
+      const next = clamp(
         index,
         0,
         sections.length - 1
       );
 
       const section =
-        sections[targetIndex];
+        sections[next];
 
       if (!section) {
         return;
       }
 
-      pendingIndex = targetIndex;
+      if (navigationLockTimer !== null) {
+        clearTimeout(
+          navigationLockTimer
+        );
+
+        navigationLockTimer = null;
+      }
+
+      const sequence =
+        ++navigationSequence;
+
+      navigationLock = {
+        index: next,
+        sequence
+      };
 
       setActive(
-        targetIndex,
+        next,
         true
       );
-
-      if (navigationTimer !== null) {
-        clearTimeout(
-          navigationTimer
-        );
-      }
 
       section.scrollIntoView({
         behavior: scrollBehavior(),
         block: "start"
       });
 
-      try {
-        history.replaceState(
-          null,
-          "",
-          `#${section.id}`
-        );
-      } catch (error) {
-        /* A navegação continua funcionando */
+      if (updateHash) {
+        try {
+          history.replaceState(
+            null,
+            "",
+            `#${section.id}`
+          );
+        } catch (error) {
+          /* A navegação continua funcionando */
+        }
       }
 
-      navigationTimer = window.setTimeout(
-        finishNavigation,
-        1100
-      );
+      navigationLockTimer =
+        window.setTimeout(
+          () => {
+            releaseNavigationLock(
+              sequence
+            );
+          },
+          CONFIG.navigationLockDuration
+        );
 
-      scheduleFrame();
+      scheduleScrollFrame();
     }
 
     /* ----------------------------------------------------
-       I. AVANÇAR OU RETROCEDER PELO DOCK
+       Q. BOTÃO QUE ORIGINOU A INTERAÇÃO
     ---------------------------------------------------- */
 
-    function navigateRelative(direction) {
-      const baseIndex =
-        pendingIndex !== null
-          ? pendingIndex
-          : activeIndex;
+    function getItemIndexFromTarget(target) {
+      if (!(target instanceof Element)) {
+        return -1;
+      }
 
-      const nextIndex = clamp(
-        baseIndex + direction,
-        0,
-        sections.length - 1
-      );
+      const item =
+        target.closest(".dock__item");
 
-      if (nextIndex === baseIndex) {
+      if (
+        !item ||
+        !track.contains(item)
+      ) {
+        return -1;
+      }
+
+      return items.indexOf(item);
+    }
+
+    /* ----------------------------------------------------
+       R. RENDERIZAR ARRASTE
+    ---------------------------------------------------- */
+
+    function paintPointerFrame() {
+      pointerFrame = 0;
+
+      if (!pointerState?.dragging) {
         return;
       }
 
-      navigateTo(nextIndex);
+      const x =
+        proposedIndicatorX;
+
+      moveIndicatorToX(x);
+
+      const nearest =
+        nearestIndexToX(x);
+
+      if (nearest !== previewIndex) {
+        setPreview(nearest);
+      }
+    }
+
+    function schedulePointerFrame() {
+      if (pointerFrame) {
+        return;
+      }
+
+      pointerFrame =
+        requestAnimationFrame(
+          paintPointerFrame
+        );
     }
 
     /* ----------------------------------------------------
-       J. BLOQUEAR CLIQUE APÓS ARRASTE
+       S. POINTER DOWN
     ---------------------------------------------------- */
 
-    function blockAccidentalClick() {
-      suppressClickUntil =
-        performance.now() + 500;
+    function onPointerDown(event) {
+      if (pointerState !== null) {
+        return;
+      }
+
+      if (
+        event.pointerType === "mouse" &&
+        event.button !== 0
+      ) {
+        return;
+      }
+
+      if (event.isPrimary === false) {
+        return;
+      }
+
+      if (
+        !itemGeometry.length &&
+        !refreshDock()
+      ) {
+        return;
+      }
+
+      if (!isDockVisible()) {
+        return;
+      }
+
+      const originGeometry =
+        itemGeometry[activeIndex];
+
+      if (!originGeometry) {
+        return;
+      }
+
+      pointerState = {
+        pointerId: event.pointerId,
+
+        startX: event.clientX,
+
+        startY: event.clientY,
+
+        originX: originGeometry.left,
+
+        pressedIndex:
+          getItemIndexFromTarget(
+            event.target
+          ),
+
+        dragging: false
+      };
+
+      proposedIndicatorX =
+        originGeometry.left;
+
+      try {
+        track.setPointerCapture(
+          event.pointerId
+        );
+      } catch (error) {
+        pointerState = null;
+      }
     }
 
-    dock?.addEventListener(
+    /* ----------------------------------------------------
+       T. POINTER MOVE
+    ---------------------------------------------------- */
+
+    function onPointerMove(event) {
+      if (
+        !pointerState ||
+        event.pointerId !==
+          pointerState.pointerId
+      ) {
+        return;
+      }
+
+      const dx =
+        event.clientX -
+        pointerState.startX;
+
+      const dy =
+        event.clientY -
+        pointerState.startY;
+
+      const horizontal =
+        Math.abs(dx);
+
+      const vertical =
+        Math.abs(dy);
+
+      if (!pointerState.dragging) {
+        if (
+          horizontal <
+          CONFIG.dragThreshold
+        ) {
+          return;
+        }
+
+        if (
+          horizontal <= vertical
+        ) {
+          return;
+        }
+
+        pointerState.dragging = true;
+
+        dock.classList.add(
+          "is-dragging"
+        );
+
+        setPreview(activeIndex);
+      }
+
+      proposedIndicatorX =
+        clampIndicatorX(
+          pointerState.originX + dx
+        );
+
+      schedulePointerFrame();
+    }
+
+    /* ----------------------------------------------------
+       U. LIMPAR POINTER
+    ---------------------------------------------------- */
+
+    function clearPointerState() {
+      if (pointerFrame) {
+        cancelAnimationFrame(
+          pointerFrame
+        );
+
+        pointerFrame = 0;
+      }
+
+      dock.classList.remove(
+        "is-dragging"
+      );
+
+      clearPreview();
+
+      pointerState = null;
+    }
+
+    /* ----------------------------------------------------
+       V. POINTER UP COM SNAP
+    ---------------------------------------------------- */
+
+    function onPointerUp(event) {
+      if (
+        !pointerState ||
+        event.pointerId !==
+          pointerState.pointerId
+      ) {
+        return;
+      }
+
+      const state =
+        pointerState;
+
+      const dx =
+        event.clientX -
+        state.startX;
+
+      let targetIndex =
+        state.pressedIndex;
+
+      if (state.dragging) {
+        const finalX =
+          clampIndicatorX(
+            state.originX + dx
+          );
+
+        moveIndicatorToX(
+          finalX
+        );
+
+        targetIndex =
+          nearestIndexToX(
+            finalX
+          );
+      }
+
+      suppressClickUntil =
+        performance.now() +
+        CONFIG.clickSuppressionDuration;
+
+      clearPointerState();
+
+      if (
+        track.hasPointerCapture(
+          event.pointerId
+        )
+      ) {
+        track.releasePointerCapture(
+          event.pointerId
+        );
+      }
+
+      if (targetIndex < 0) {
+        placeIndicator(activeIndex);
+        return;
+      }
+
+      if (
+        state.dragging &&
+        targetIndex === activeIndex &&
+        navigationLock === null
+      ) {
+        placeIndicator(activeIndex);
+        return;
+      }
+
+      navigateTo(targetIndex);
+    }
+
+    /* ----------------------------------------------------
+       W. CANCELAMENTO
+    ---------------------------------------------------- */
+
+    function onPointerCancel(event) {
+      if (
+        !pointerState ||
+        event.pointerId !==
+          pointerState.pointerId
+      ) {
+        return;
+      }
+
+      clearPointerState();
+
+      placeIndicator(activeIndex);
+    }
+
+    function onLostPointerCapture(event) {
+      if (
+        !pointerState ||
+        event.pointerId !==
+          pointerState.pointerId
+      ) {
+        return;
+      }
+
+      clearPointerState();
+
+      placeIndicator(activeIndex);
+    }
+
+    /* ----------------------------------------------------
+       X. LISTENERS POINTER EVENTS
+    ---------------------------------------------------- */
+
+    track.addEventListener(
+      "pointerdown",
+      onPointerDown
+    );
+
+    track.addEventListener(
+      "pointermove",
+      onPointerMove
+    );
+
+    track.addEventListener(
+      "pointerup",
+      onPointerUp
+    );
+
+    track.addEventListener(
+      "pointercancel",
+      onPointerCancel
+    );
+
+    track.addEventListener(
+      "lostpointercapture",
+      onLostPointerCapture
+    );
+
+    track.addEventListener(
+      "dragstart",
+      (event) => {
+        event.preventDefault();
+      }
+    );
+
+    /* ----------------------------------------------------
+       Y. CLIQUES E ACESSIBILIDADE
+    ---------------------------------------------------- */
+
+    track.addEventListener(
       "click",
       (event) => {
-        if (
-          performance.now() >=
-          suppressClickUntil
-        ) {
+        const index =
+          getItemIndexFromTarget(
+            event.target
+          );
+
+        if (index < 0) {
+          return;
+        }
+
+        const suppressed =
+          performance.now() <
+            suppressClickUntil &&
+          event.detail !== 0;
+
+        if (suppressed) {
+          event.preventDefault();
+          event.stopPropagation();
           return;
         }
 
         event.preventDefault();
 
-        event.stopImmediatePropagation();
-
-        suppressClickUntil = 0;
-      },
-      true
+        navigateTo(index);
+      }
     );
 
-    /* ----------------------------------------------------
-       K. CLIQUE DIRETO NOS ÍCONES
-    ---------------------------------------------------- */
+    track.addEventListener(
+      "keydown",
+      (event) => {
+        const currentIndex =
+          getItemIndexFromTarget(
+            event.target
+          );
 
-    dockItems.forEach(
-      (item, index) => {
-        item.addEventListener(
-          "click",
-          (event) => {
-            event.preventDefault();
+        if (currentIndex < 0) {
+          return;
+        }
 
-            navigateTo(index);
-          }
-        );
+        let nextIndex = null;
+
+        if (event.key === "ArrowRight") {
+          nextIndex = clamp(
+            currentIndex + 1,
+            0,
+            items.length - 1
+          );
+        }
+
+        if (event.key === "ArrowLeft") {
+          nextIndex = clamp(
+            currentIndex - 1,
+            0,
+            items.length - 1
+          );
+        }
+
+        if (event.key === "Home") {
+          nextIndex = 0;
+        }
+
+        if (event.key === "End") {
+          nextIndex =
+            items.length - 1;
+        }
+
+        if (nextIndex === null) {
+          return;
+        }
+
+        event.preventDefault();
+
+        items[nextIndex].focus({
+          preventScroll: true
+        });
+
+        navigateTo(nextIndex);
       }
     );
 
     /* ----------------------------------------------------
-       L. LINKS DO HEADER E RODAPÉ
+       Z. LINKS DO HEADER E RODAPÉ
     ---------------------------------------------------- */
 
     const pageLinks = $$(
@@ -736,20 +1508,11 @@
     );
 
     pageLinks.forEach((link) => {
-      if (
-        link.closest(".dock-track")
-      ) {
-        return;
-      }
-
       const id =
         link.hash.slice(1);
 
-      const index = sections.findIndex(
-        (section) => {
-          return section.id === id;
-        }
-      );
+      const index =
+        sectionIds.indexOf(id);
 
       if (index === -1) {
         return;
@@ -766,270 +1529,36 @@
     });
 
     /* ====================================================
-       M. GESTO TOUCH
-
-       Swipe para esquerda:
-       próxima seção.
-
-       Swipe para direita:
-       seção anterior.
-    ==================================================== */
-
-    if (dock) {
-      dock.addEventListener(
-        "touchstart",
-        (event) => {
-          if (
-            event.touches.length !== 1
-          ) {
-            touchState = null;
-            return;
-          }
-
-          const touch =
-            event.touches[0];
-
-          touchState = {
-            identifier: touch.identifier,
-            x: touch.clientX,
-            y: touch.clientY
-          };
-        },
-        { passive: true }
-      );
-
-      dock.addEventListener(
-        "touchend",
-        (event) => {
-          if (!touchState) {
-            return;
-          }
-
-          const touch = Array.from(
-            event.changedTouches
-          ).find((item) => {
-            return (
-              item.identifier ===
-              touchState.identifier
-            );
-          });
-
-          if (!touch) {
-            touchState = null;
-            return;
-          }
-
-          const dx =
-            touch.clientX -
-            touchState.x;
-
-          const dy =
-            touch.clientY -
-            touchState.y;
-
-          touchState = null;
-
-          const horizontal =
-            Math.abs(dx);
-
-          const vertical =
-            Math.abs(dy);
-
-          const horizontalDominant =
-            horizontal >
-            vertical * 1.15;
-
-          if (
-            !horizontalDominant ||
-            horizontal <
-              CONFIG.dragClickThreshold
-          ) {
-            return;
-          }
-
-          blockAccidentalClick();
-
-          if (
-            horizontal >=
-            CONFIG.swipeThreshold
-          ) {
-            const direction =
-              dx < 0 ? 1 : -1;
-
-            navigateRelative(direction);
-          }
-        },
-        { passive: true }
-      );
-
-      dock.addEventListener(
-        "touchcancel",
-        () => {
-          touchState = null;
-        },
-        { passive: true }
-      );
-
-      /* ==================================================
-         N. ARRASTE COM MOUSE
-      ================================================== */
-
-      dock.addEventListener(
-        "mousedown",
-        (event) => {
-          if (event.button !== 0) {
-            return;
-          }
-
-          mouseState = {
-            x: event.clientX,
-            y: event.clientY
-          };
-
-          dock.classList.add(
-            "is-dragging"
-          );
-        }
-      );
-
-      window.addEventListener(
-        "mouseup",
-        (event) => {
-          if (!mouseState) {
-            return;
-          }
-
-          dock.classList.remove(
-            "is-dragging"
-          );
-
-          const dx =
-            event.clientX -
-            mouseState.x;
-
-          const dy =
-            event.clientY -
-            mouseState.y;
-
-          mouseState = null;
-
-          const horizontal =
-            Math.abs(dx);
-
-          const vertical =
-            Math.abs(dy);
-
-          const horizontalDominant =
-            horizontal >
-            vertical * 1.15;
-
-          if (
-            !horizontalDominant ||
-            horizontal <
-              CONFIG.dragClickThreshold
-          ) {
-            return;
-          }
-
-          blockAccidentalClick();
-
-          if (
-            horizontal >=
-            CONFIG.swipeThreshold
-          ) {
-            navigateRelative(
-              dx < 0 ? 1 : -1
-            );
-          }
-        }
-      );
-
-      window.addEventListener(
-        "blur",
-        () => {
-          mouseState = null;
-
-          dock.classList.remove(
-            "is-dragging"
-          );
-        }
-      );
-
-      dock.addEventListener(
-        "dragstart",
-        (event) => {
-          event.preventDefault();
-        }
-      );
-
-      /* ==================================================
-         O. NAVEGAÇÃO POR TECLADO
-      ================================================== */
-
-      dock.addEventListener(
-        "keydown",
-        (event) => {
-          if (
-            !event.target.closest(
-              ".dock-item"
-            )
-          ) {
-            return;
-          }
-
-          if (
-            event.key === "ArrowRight"
-          ) {
-            event.preventDefault();
-
-            navigateRelative(1);
-
-            dockItems[
-              activeIndex
-            ]?.focus();
-          }
-
-          if (
-            event.key === "ArrowLeft"
-          ) {
-            event.preventDefault();
-
-            navigateRelative(-1);
-
-            dockItems[
-              activeIndex
-            ]?.focus();
-          }
-        }
-      );
-    }
-
-    /* ====================================================
-       P. SCROLL E RESIZE OTIMIZADOS
+       10. EVENTOS DE SCROLL E RECALIBRAÇÃO
     ==================================================== */
 
     window.addEventListener(
       "scroll",
-      scheduleFrame,
+      scheduleScrollFrame,
       { passive: true }
     );
 
-    let resizeFrame = false;
+    window.addEventListener(
+      "scrollend",
+      finishNavigationIfReached,
+      { passive: true }
+    );
 
     function scheduleMeasure() {
-      if (resizeFrame) {
+      if (measureFrame) {
         return;
       }
 
-      resizeFrame = true;
+      measureFrame =
+        requestAnimationFrame(() => {
+          measureFrame = 0;
 
-      requestAnimationFrame(() => {
-        resizeFrame = false;
+          measureSections();
 
-        measureSections();
+          scheduleScrollFrame();
 
-        scheduleFrame();
-      });
+          scheduleRefreshDock();
+        });
     }
 
     window.addEventListener(
@@ -1049,67 +1578,142 @@
       scheduleMeasure
     );
 
-    if (
-      "ResizeObserver" in window
-    ) {
-      const resizeObserver =
+    window.addEventListener(
+      "orientationchange",
+      scheduleMeasure,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "hashchange",
+      () => {
+        const index =
+          sectionIds.indexOf(
+            location.hash.slice(1)
+          );
+
+        if (index >= 0) {
+          navigateTo(index, false);
+        }
+      }
+    );
+
+    /* ----------------------------------------------------
+       RESIZE OBSERVER
+    ---------------------------------------------------- */
+
+    if ("ResizeObserver" in window) {
+      const sectionObserver =
         new ResizeObserver(
           scheduleMeasure
         );
 
       sections.forEach((section) => {
-        resizeObserver.observe(
+        sectionObserver.observe(
           section
         );
       });
+
+      const dockObserver =
+        new ResizeObserver(
+          scheduleRefreshDock
+        );
+
+      dockObserver.observe(dock);
+      dockObserver.observe(track);
     }
 
-    if (
-      "onscrollend" in window
-    ) {
-      window.addEventListener(
-        "scrollend",
-        () => {
-          if (
-            pendingIndex !== null
-          ) {
-            finishNavigation();
-          }
-        },
-        { passive: true }
+    /* ----------------------------------------------------
+       MUTATION OBSERVER
+    ---------------------------------------------------- */
+
+    if ("MutationObserver" in window) {
+      const visibilityObserver =
+        new MutationObserver(
+          scheduleRefreshDock
+        );
+
+      visibilityObserver.observe(
+        dock,
+        {
+          attributes: true,
+
+          attributeFilter: [
+            "hidden",
+            "style"
+          ]
+        }
+      );
+
+      visibilityObserver.observe(
+        track,
+        {
+          attributes: true,
+
+          attributeFilter: [
+            "hidden",
+            "style"
+          ]
+        }
       );
     }
 
-    /* ====================================================
-       Q. ESTADO INICIAL
-    ==================================================== */
+    /* ----------------------------------------------------
+       VISUAL VIEWPORT
+    ---------------------------------------------------- */
+
+    window.visualViewport?.addEventListener(
+      "resize",
+      scheduleMeasure,
+      { passive: true }
+    );
+
+    /* ----------------------------------------------------
+       FONTES
+    ---------------------------------------------------- */
+
+    if (
+      document.fonts &&
+      document.fonts.ready
+    ) {
+      document.fonts.ready.then(() => {
+        scheduleMeasure();
+      });
+    }
+
+    /* ----------------------------------------------------
+       ESTADO INICIAL
+    ---------------------------------------------------- */
 
     measureSections();
 
-    const initialIndex = Math.max(
-      0,
-      sections.findIndex(
-        (section) => {
-          return (
-            section.id ===
-            location.hash.slice(1)
-          );
-        }
-      )
-    );
+    refreshDock();
+
+    const hashIndex =
+      sectionIds.indexOf(
+        location.hash.slice(1)
+      );
+
+    const initialIndex =
+      hashIndex >= 0
+        ? hashIndex
+        : findScrollIndex();
 
     setActive(
       initialIndex,
       true
     );
 
-    scheduleFrame();
+    scheduleScrollFrame();
+
+    requestAnimationFrame(() => {
+      refreshDock();
+      scheduleMeasure();
+    });
   }
 
   /* ========================================================
-     08. MODAIS NATIVOS
-
-     Inclui pré-seleção automática de pacotes.
+     10. MODAIS NATIVOS
   ======================================================== */
 
   function setupModals() {
@@ -1123,6 +1727,9 @@
     const quoteModal =
       $("#quoteModal");
 
+    const projectModal =
+      $("#projectModal");
+
     const formStatus =
       $("#formStatus");
 
@@ -1133,12 +1740,7 @@
       $("#fieldPackage");
 
     /* ----------------------------------------------------
-       A. DEFINIR PACOTE ESCOLHIDO
-
-       O valor vem de data-package no botão.
-
-       Para CTAs genéricos, utiliza
-       Projeto Personalizado.
+       A. PRÉ-SELEÇÃO DOS PACOTES
     ---------------------------------------------------- */
 
     function applySelectedPackage(trigger) {
@@ -1176,7 +1778,59 @@
     }
 
     /* ----------------------------------------------------
-       B. ABRIR MODAL
+       B. DETALHES DOS PROJETOS
+    ---------------------------------------------------- */
+
+    function populateProject(trigger) {
+      if (!trigger) {
+        return;
+      }
+
+      const projectId =
+        trigger.dataset.project;
+
+      const project =
+        PROJECTS[projectId];
+
+      if (!project) {
+        return;
+      }
+
+      const category =
+        $("#projectModalCategory");
+
+      const title =
+        $("#projectModalTitle");
+
+      const description =
+        $("#projectModalDescription");
+
+      const goal =
+        $("#projectModalGoal");
+
+      if (category) {
+        category.textContent =
+          project.category;
+      }
+
+      if (title) {
+        title.textContent =
+          project.title;
+      }
+
+      if (description) {
+        description.textContent =
+          project.description;
+      }
+
+      if (goal) {
+        goal.textContent =
+          project.goal;
+      }
+    }
+
+    /* ----------------------------------------------------
+       C. ABRIR MODAL
     ---------------------------------------------------- */
 
     function openModal(
@@ -1196,12 +1850,12 @@
           document.activeElement
       );
 
-      if (
-        modal === quoteModal
-      ) {
-        applySelectedPackage(
-          trigger
-        );
+      if (modal === projectModal) {
+        populateProject(trigger);
+      }
+
+      if (modal === quoteModal) {
+        applySelectedPackage(trigger);
 
         if (formStatus) {
           formStatus.textContent = "";
@@ -1233,12 +1887,16 @@
     }
 
     /* ----------------------------------------------------
-       C. BOTÕES DE ABERTURA E FECHAMENTO
+       D. DELEGAÇÃO DE CLIQUES
     ---------------------------------------------------- */
 
     document.addEventListener(
       "click",
       (event) => {
+        if (!(event.target instanceof Element)) {
+          return;
+        }
+
         const opener =
           event.target.closest(
             "[data-open-modal]"
@@ -1276,16 +1934,14 @@
     );
 
     /* ----------------------------------------------------
-       D. BACKDROP E RESTAURAÇÃO DE FOCO
+       E. BACKDROP E FOCO
     ---------------------------------------------------- */
 
     dialogs.forEach((modal) => {
       modal.addEventListener(
         "click",
         (event) => {
-          if (
-            event.target !== modal
-          ) {
+          if (event.target !== modal) {
             return;
           }
 
@@ -1323,9 +1979,7 @@
               modal
             );
 
-          if (
-            previous?.isConnected
-          ) {
+          if (previous?.isConnected) {
             previous.focus({
               preventScroll: true
             });
@@ -1336,21 +1990,336 @@
   }
 
   /* ========================================================
-     09. FORMULÁRIO DE ORÇAMENTO
+     11. CUPONS
 
-     Inclui pacote escolhido na validação
-     e na mensagem do WhatsApp.
+     Validação no navegador.
+     O valor final deve ser confirmado no atendimento.
   ======================================================== */
 
-  function setupQuoteForm() {
-    const form =
-      $("#quoteForm");
+  function setupCoupons() {
+    const input = $("#fieldCoupon");
 
-    const status =
-      $("#formStatus");
+    const button = $("#couponApply");
 
-    const fallback =
-      $("#whatsappFallback");
+    const removeButton = $("#couponRemove");
+
+    const feedback = $("#couponFeedback");
+
+    const box = $("#couponBox");
+
+    const packageSelect = $("#fieldPackage");
+
+    if (
+      !input ||
+      !button ||
+      !removeButton ||
+      !feedback ||
+      !box ||
+      !packageSelect
+    ) {
+      return {
+        verifyBeforeSubmit: () => null
+      };
+    }
+
+    let appliedCode = null;
+
+    /* ----------------------------------------------------
+       A. CALCULAR RESULTADO DO CUPOM
+    ---------------------------------------------------- */
+
+    function calculateCoupon(code, selectedPackage) {
+      if (!code) {
+        return null;
+      }
+
+      if (!hasOwn(COUPONS, code)) {
+        return null;
+      }
+
+      const coupon = COUPONS[code];
+
+      if (!coupon.active) {
+        return null;
+      }
+
+      const validType = [
+        "percent",
+        "fixed"
+      ].includes(coupon.type);
+
+      const value = Number(
+        coupon.value
+      );
+
+      if (
+        !validType ||
+        !Number.isFinite(value) ||
+        value < 0
+      ) {
+        return null;
+      }
+
+      const hasPackagePrice =
+        hasOwn(
+          PACKAGE_PRICES,
+          selectedPackage
+        );
+
+      if (!hasPackagePrice) {
+        return {
+          code,
+          coupon,
+          calculable: false
+        };
+      }
+
+      const price =
+        PACKAGE_PRICES[
+          selectedPackage
+        ];
+
+      const rawDiscount =
+        coupon.type === "percent"
+          ? price * (value / 100)
+          : value;
+
+      const discount = Math.min(
+        price,
+        Math.max(0, rawDiscount)
+      );
+
+      const finalPrice = Math.max(
+        0,
+        Math.round(
+          (price - discount) * 100
+        ) / 100
+      );
+
+      return {
+        code,
+        coupon,
+        calculable: true,
+        originalPrice: price,
+        discount,
+        finalPrice
+      };
+    }
+
+    /* ----------------------------------------------------
+       B. DESCRIÇÃO DO DESCONTO
+    ---------------------------------------------------- */
+
+    function discountLabel(result) {
+      if (
+        result.coupon.type === "percent"
+      ) {
+        return (
+          `${result.coupon.value}% OFF`
+        );
+      }
+
+      return (
+        `${formatCurrency(
+          result.coupon.value
+        )} OFF`
+      );
+    }
+
+    /* ----------------------------------------------------
+       C. ATUALIZAR FEEDBACK
+    ---------------------------------------------------- */
+
+    function setFeedback(
+      message,
+      state = ""
+    ) {
+      feedback.textContent =
+        message;
+
+      feedback.classList.toggle(
+        "is-success",
+        state === "success"
+      );
+
+      feedback.classList.toggle(
+        "is-error",
+        state === "error"
+      );
+    }
+
+    function resetVisualState() {
+      appliedCode = null;
+
+      box.classList.remove(
+        "is-applied"
+      );
+
+      removeButton.hidden = true;
+
+      setFeedback("");
+    }
+
+    /* ----------------------------------------------------
+       D. APLICAR CUPOM
+    ---------------------------------------------------- */
+
+    function applyCoupon() {
+      const code = normalizeCoupon(
+        input.value
+      );
+
+      input.value = code;
+
+      if (!code) {
+        resetVisualState();
+        return null;
+      }
+
+      const result =
+        calculateCoupon(
+          code,
+          packageSelect.value
+        );
+
+      if (!result) {
+        appliedCode = null;
+
+        box.classList.remove(
+          "is-applied"
+        );
+
+        removeButton.hidden = true;
+
+        setFeedback(
+          "Cupom inválido ou expirado. " +
+          "Confira o código ou continue sem cupom.",
+          "error"
+        );
+
+        return null;
+      }
+
+      if (!result.calculable) {
+        appliedCode = null;
+
+        box.classList.remove(
+          "is-applied"
+        );
+
+        removeButton.hidden = true;
+
+        setFeedback(
+          "Cupom identificado. Para projeto personalizado, " +
+          "a aplicação e o valor serão confirmados no atendimento.",
+          "success"
+        );
+
+        return result;
+      }
+
+      appliedCode = code;
+
+      box.classList.add(
+        "is-applied"
+      );
+
+      removeButton.hidden = false;
+
+      setFeedback(
+        `Cupom ${code} aplicado: ` +
+        `${discountLabel(result)}. ` +
+        `De ${formatCurrency(result.originalPrice)} ` +
+        `por ${formatCurrency(result.finalPrice)}.`,
+        "success"
+      );
+
+      return result;
+    }
+
+    /* ----------------------------------------------------
+       E. INPUT
+    ---------------------------------------------------- */
+
+    input.addEventListener(
+      "input",
+      () => {
+        resetVisualState();
+      }
+    );
+
+    /* ----------------------------------------------------
+       F. BOTÃO APLICAR
+    ---------------------------------------------------- */
+
+    button.addEventListener(
+      "click",
+      applyCoupon
+    );
+
+    /* ----------------------------------------------------
+       G. BOTÃO REMOVER
+    ---------------------------------------------------- */
+
+    removeButton.addEventListener(
+      "click",
+      () => {
+        input.value = "";
+
+        resetVisualState();
+
+        input.focus();
+      }
+    );
+
+    /* ----------------------------------------------------
+       H. RECALCULAR AO TROCAR PACOTE
+    ---------------------------------------------------- */
+
+    packageSelect.addEventListener(
+      "change",
+      () => {
+        if (appliedCode) {
+          applyCoupon();
+        }
+      }
+    );
+
+    /* ----------------------------------------------------
+       I. VERIFICAR NO ENVIO
+
+       Se o visitante digitou e não clicou
+       em Aplicar, a checagem ocorre aqui.
+    ---------------------------------------------------- */
+
+    function verifyBeforeSubmit() {
+      const code = normalizeCoupon(
+        input.value
+      );
+
+      if (!code) {
+        resetVisualState();
+        return null;
+      }
+
+      return applyCoupon();
+    }
+
+    return {
+      verifyBeforeSubmit
+    };
+  }
+
+  /* ========================================================
+     12. FORMULÁRIO DE ORÇAMENTO
+  ======================================================== */
+
+  function setupQuoteForm(couponController) {
+    const form = $("#quoteForm");
+
+    const status = $("#formStatus");
+
+    const fallback = $("#whatsappFallback");
 
     if (
       !form ||
@@ -1359,6 +2328,13 @@
     ) {
       return;
     }
+
+    /* ----------------------------------------------------
+       A. CAMPOS
+
+       Somente quatro campos são obrigatórios.
+       Pagamento e serviço são opcionais.
+    ---------------------------------------------------- */
 
     const fields = [
       $("#fieldName"),
@@ -1371,15 +2347,20 @@
 
     const errorElements = {
       name: $("#errorName"),
+
       company: $("#errorCompany"),
+
       package: $("#errorPackage"),
+
       payment: $("#errorPayment"),
+
       service: $("#errorService"),
+
       city: $("#errorCity")
     };
 
     /* ----------------------------------------------------
-       A. VALIDAÇÃO INDIVIDUAL
+       B. VALIDAR CAMPOS
     ---------------------------------------------------- */
 
     function validateField(field) {
@@ -1388,22 +2369,28 @@
 
       let error = "";
 
-      if (!value) {
+      if (
+        field.required &&
+        !value
+      ) {
         error =
           "Este campo é obrigatório.";
       } else if (
+        value &&
         field.name === "name" &&
         value.length < 3
       ) {
         error =
           "Informe um nome com pelo menos 3 caracteres.";
       } else if (
+        value &&
         field.name === "company" &&
         value.length < 2
       ) {
         error =
           "Informe sua empresa ou perfil.";
       } else if (
+        value &&
         field.name === "city" &&
         value.length < 3
       ) {
@@ -1434,7 +2421,7 @@
     }
 
     /* ----------------------------------------------------
-       B. VALIDAÇÃO DURANTE O PREENCHIMENTO
+       C. ATUALIZAR VALIDAÇÃO
     ---------------------------------------------------- */
 
     fields.forEach((field) => {
@@ -1462,7 +2449,7 @@
     });
 
     /* ----------------------------------------------------
-       C. MENSAGENS DE FEEDBACK
+       D. FEEDBACK
     ---------------------------------------------------- */
 
     function showError(message) {
@@ -1484,7 +2471,7 @@
     }
 
     /* ----------------------------------------------------
-       D. ENVIO DO FORMULÁRIO
+       E. ENVIO
     ---------------------------------------------------- */
 
     form.addEventListener(
@@ -1497,9 +2484,7 @@
             return !validateField(field);
           });
 
-        if (
-          invalidFields.length
-        ) {
+        if (invalidFields.length) {
           showError(
             "Revise os campos destacados antes de continuar."
           );
@@ -1510,7 +2495,7 @@
         }
 
         /* ----------------------------------------------
-           E. VALIDAR WHATSAPP OFICIAL
+           F. WHATSAPP OFICIAL
         ---------------------------------------------- */
 
         const phone = String(
@@ -1531,7 +2516,7 @@
         }
 
         /* ----------------------------------------------
-           F. RECUPERAR DADOS
+           G. DADOS DO FORMULÁRIO
         ---------------------------------------------- */
 
         const data =
@@ -1550,8 +2535,8 @@
         ).trim();
 
         const payment = String(
-            data.get("payment") || ""
-            ).trim();
+          data.get("payment") || ""
+        ).trim();
 
         const service = String(
           data.get("service") || ""
@@ -1561,11 +2546,19 @@
           data.get("city") || ""
         ).trim();
 
-        /* ----------------------------------------------
-           G. MENSAGEM DO WHATSAPP
+        const informedCoupon = normalizeCoupon(
+          data.get("coupon")
+        );
 
-           O pacote inclui nome, valor e período.
-           Destino oficial: 5551996618743.
+        /* ----------------------------------------------
+           H. VALIDAR CUPOM AUTOMATICAMENTE
+        ---------------------------------------------- */
+
+        const couponResult =
+          couponController.verifyBeforeSubmit();
+
+        /* ----------------------------------------------
+           I. MONTAR MENSAGEM
         ---------------------------------------------- */
 
         const message = [
@@ -1577,28 +2570,90 @@
           "",
           `*Nome:* ${name}`,
           `*Empresa ou Instagram:* ${company}`,
-          `*Pacote escolhido:* ${selectedPackage}`,
-          `*Forma de pagamento:* ${payment}`,
-          `*Serviço de interesse:* ${service}`,
-          `*Cidade e estado:* ${city}`,
+          `*Pacote escolhido:* ${selectedPackage}`
+        ];
+
+        if (payment) {
+          message.push(
+            `*Forma de pagamento preferida:* ${payment}`
+          );
+        }
+
+        if (service) {
+          message.push(
+            `*Serviço de interesse:* ${service}`
+          );
+        }
+
+        message.push(
+          `*Cidade e estado:* ${city}`
+        );
+
+        /* ----------------------------------------------
+           J. CUPOM VÁLIDO COM PREÇO CALCULÁVEL
+        ---------------------------------------------- */
+
+        if (
+          couponResult &&
+          couponResult.calculable
+        ) {
+          const coupon =
+            couponResult.coupon;
+
+          const discountText =
+            coupon.type === "percent"
+              ? `${coupon.value}% OFF`
+              : `${formatCurrency(coupon.value)} OFF`;
+
+          message.push(
+            "",
+            "*CONDIÇÃO PROMOCIONAL*",
+            "",
+            `*Cupom aplicado:* ${couponResult.code} (${discountText})`,
+            `*Valor estimado com desconto:* ${formatCurrency(couponResult.finalPrice)}`
+          );
+        }
+
+        /* ----------------------------------------------
+           K. CUPOM NÃO VALIDADO OU PROJETO PERSONALIZADO
+        ---------------------------------------------- */
+
+        if (
+          informedCoupon &&
+          (
+            !couponResult ||
+            !couponResult.calculable
+          )
+        ) {
+          message.push(
+            "",
+            `*Cupom informado (a confirmar):* ${informedCoupon}`
+          );
+        }
+
+        /* ----------------------------------------------
+           L. ENCERRAMENTO
+        ---------------------------------------------- */
+
+        message.push(
           "",
           "Gostaria de conhecer as possibilidades e os próximos passos.",
           "",
+          "Entendo que valores e promoções serão confirmados no atendimento.",
+          "",
           "*Mensagem preparada pelo site Landing Branding*"
-        ].join("\n");
+        );
 
         /* ----------------------------------------------
-           H. GERAR URL OFICIAL
+           M. LINK DO WHATSAPP
         ---------------------------------------------- */
 
         const whatsappURL =
           `https://wa.me/${phone}?text=${
-            encodeURIComponent(message)
+            encodeURIComponent(
+              message.join("\n")
+            )
           }`;
-
-        /* ----------------------------------------------
-           I. LINK ALTERNATIVO
-        ---------------------------------------------- */
 
         fallback.href =
           whatsappURL;
@@ -1606,7 +2661,7 @@
         fallback.hidden = false;
 
         /* ----------------------------------------------
-           J. ABRIR WHATSAPP EM NOVA ABA
+           N. ABRIR NOVA ABA
         ---------------------------------------------- */
 
         try {
@@ -1618,9 +2673,8 @@
 
           showSuccess(
             "Sua mensagem está preparada. " +
-            "Confira a nova aba do WhatsApp antes " +
-            "de confirmar o envio. Se não abrir, " +
-            "utilize o link abaixo."
+            "Confira o WhatsApp e confirme o envio. " +
+            "Se a nova aba não abrir, utilize o link abaixo."
           );
         } catch (error) {
           showError(
@@ -1638,7 +2692,7 @@
   }
 
   /* ========================================================
-     10. INICIALIZAÇÃO
+     13. INICIALIZAÇÃO
   ======================================================== */
 
   function init() {
@@ -1654,7 +2708,12 @@
 
     setupModals();
 
-    setupQuoteForm();
+    const couponController =
+      setupCoupons();
+
+    setupQuoteForm(
+      couponController
+    );
   }
 
   init();
