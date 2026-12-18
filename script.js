@@ -33,24 +33,29 @@
   const PACKAGE_PRICES = Object.freeze({
     "Pacote Start - R$ 147,00 (1 mês)": 147,
 
-    "Pacote Crescimento - R$ 347,00 (2 meses + 7 dias)": 347,
+    "Landing Page Avulsa - R$ 350,00 (pagamento único)": 350,
 
-    "Pacote Autoridade - R$ 547,00 (3 meses)": 547
+    "Pacote Crescimento - R$ 547,00 (2 meses + 7 dias)": 547,
+
+    "Pacote Autoridade - R$ 797,00 (3 meses)": 797
   });
 
   const COUPONS = Object.freeze({
-    INSTA10: {
+    NATAL10: {
       active: true,
       type: "percent",
       value: 10,
-      label: "10% OFF exclusivo do Instagram"
+      label: "10% OFF especial de Natal",
+      expiresAt: "2026-12-25",
+      packages: ["start", "crescimento", "autoridade"]
     },
 
-    PRIMEIRO20: {
+    VIP10: {
       active: false,
-      type: "fixed",
-      value: 20,
-      label: "R$ 20,00 de desconto na primeira contratação"
+      type: "percent",
+      value: 10,
+      label: "10% OFF para indicações",
+      packages: ["start", "crescimento", "autoridade"]
     }
   });
 
@@ -64,7 +69,7 @@
     whatsapp: "5551996618743",
 
     instagram:
-      "https://www.instagram.com/landingbranding/?hl=en",
+      "https://www.instagram.com/landingbranding/",
 
     themeStorage: "landing-branding-theme",
 
@@ -83,67 +88,62 @@
   ======================================================== */
 
   const PROJECTS = Object.freeze({
-    identidade: {
-      category: "IDENTIDADE VISUAL",
-
-      title: "Marcas com personalidade",
-
+    sos: {
+      category: "CASE REAL / SERVIÇO LOCAL",
+      title: "SOS Fechaduras POA",
       description:
-        "Um conceito de construção de marca que trabalha " +
-        "tipografia, cores, composição e consistência visual " +
-        "para expressar uma identidade reconhecível.",
-
+        "Site institucional e página de conversão para serviço " +
+        "de chaveiro em Porto Alegre, focado em visual marcante " +
+        "e atendimento rápido pelo WhatsApp.",
       goal:
-        "Criar uma linguagem visual alinhada ao posicionamento " +
-        "do negócio, facilitando o reconhecimento da marca " +
-        "em diferentes pontos de contato."
+        "Transformar buscas locais em chamadas diretas, unindo " +
+        "identidade em amarelo e preto, busca rápida de serviços " +
+        "e orçamento estruturado.",
+      package: "Landing Page Avulsa - R$ 350,00 (pagamento único)",
+      url: "https://jonasguinami.github.io/sosfechaduraspoa/"
     },
 
-    landing: {
-      category: "DESIGN DIGITAL",
-
-      title: "Landing pages de impacto",
-
+    vertice: {
+      category: "CASE REAL / MÍDIA DOOH",
+      title: "Vértice Mídia Outdoor",
       description:
-        "Uma abordagem de interface que organiza informações, " +
-        "benefícios, elementos visuais e chamadas para ação " +
-        "em uma experiência digital responsiva.",
-
+        "Landing page comercial para venda de espaço publicitário " +
+        "em totens digitais de LED em Porto Alegre e Canoas, " +
+        "com foco em autoridade e planos claros.",
       goal:
-        "Apresentar uma proposta com clareza e facilitar " +
-        "o caminho do visitante até o contato comercial."
+        "Apresentar pontos estratégicos de veiculação e facilitar " +
+        "a contratação de campanhas com navegação limpa e " +
+        "conversão direta no WhatsApp.",
+      package: "Landing Page Avulsa - R$ 350,00 (pagamento único)",
+      url: "https://verticemidiaoutdoor.com"
     },
 
     direcao: {
       category: "CONCEITO VISUAL",
-
       title: "Detalhes que comunicam",
-
       description:
         "Um conceito de direção criativa voltado à coerência " +
         "entre elementos gráficos, conteúdo e personalidade " +
         "da comunicação.",
-
       goal:
         "Manter consistência visual em diferentes materiais " +
         "e fortalecer a percepção de profissionalismo " +
-        "da marca."
+        "da marca.",
+      package: "Projeto Personalizado"
     },
 
     campanhas: {
       category: "COMUNICAÇÃO VISUAL",
-
       title: "Novas perspectivas",
-
       description:
         "Uma proposta de campanha orientada a mensagens " +
         "objetivas, identidade visual marcante " +
         "e presença digital.",
-
       goal:
         "Organizar conceitos criativos que ajudem " +
         "a destacar diferenciais e manter a comunicação " +
-        "da marca relevante."
+        "da marca relevante.",
+      package: "Projeto Personalizado"
     }
   });
 
@@ -243,7 +243,7 @@
     }
 
     document.title =
-      `${CONFIG.brand} | Design com propósito`;
+      `${CONFIG.brand} | Posicionamento e Landing Pages`;
   }
 
   /* ========================================================
@@ -795,14 +795,6 @@
           refreshDock();
         });
     }
-
-    window.refreshDock =
-      refreshDock;
-
-    window.addEventListener(
-      "landingbranding:login-success",
-      scheduleRefreshDock
-    );
 
     window.addEventListener(
       "landingbranding:themechange",
@@ -1827,6 +1819,29 @@
         goal.textContent =
           project.goal;
       }
+
+      const link =
+        $("#projectModalLink");
+
+      if (link) {
+        if (project.url) {
+          link.href = project.url;
+          link.hidden = false;
+        } else {
+          link.hidden = true;
+          link.removeAttribute("href");
+        }
+      }
+
+      const cta =
+        $("#projectModalCta");
+
+      if (cta) {
+        cta.dataset.package =
+          project.package ||
+          "Projeto Personalizado";
+      }
+
     }
 
     /* ----------------------------------------------------
@@ -1870,16 +1885,29 @@
         }
       }
 
+      if (modal === quoteModal && projectModal?.open) {
+        const origin = previousFocus.get(projectModal);
+        if (origin) {
+          previousFocus.set(quoteModal, origin);
+        }
+        projectModal.close();
+      }
+
       modal.showModal();
 
       document.body.classList.add(
         "modal-open"
       );
 
-      const focusTarget =
-        modal.querySelector(
-          "input:not([disabled]), select:not([disabled]), [data-close-modal]"
-        );
+      const isCompact = window.matchMedia(
+        "(max-width: 768px)"
+      ).matches;
+
+      const focusTarget = isCompact
+        ? modal.querySelector("[data-close-modal]")
+        : modal.querySelector(
+            "input:not([disabled]), select:not([disabled]), [data-close-modal]"
+          );
 
       focusTarget?.focus({
         preventScroll: true
@@ -1963,23 +1991,37 @@
       modal.addEventListener(
         "close",
         () => {
-          const anotherOpen =
-            dialogs.some((item) => {
+          const openDialogs =
+            dialogs.filter((item) => {
               return item.open;
             });
-
-          if (!anotherOpen) {
-            document.body.classList.remove(
-              "modal-open"
-            );
-          }
 
           const previous =
             previousFocus.get(
               modal
             );
 
-          if (previous?.isConnected) {
+          if (!openDialogs.length) {
+            document.body.classList.remove(
+              "modal-open"
+            );
+
+            if (previous?.isConnected) {
+              previous.focus({
+                preventScroll: true
+              });
+            }
+
+            return;
+          }
+
+          const topDialog =
+            openDialogs[openDialogs.length - 1];
+
+          if (
+            previous?.isConnected &&
+            topDialog.contains(previous)
+          ) {
             previous.focus({
               preventScroll: true
             });
@@ -1987,6 +2029,7 @@
         }
       );
     });
+
   }
 
   /* ========================================================
@@ -1998,15 +2041,10 @@
 
   function setupCoupons() {
     const input = $("#fieldCoupon");
-
     const button = $("#couponApply");
-
     const removeButton = $("#couponRemove");
-
     const feedback = $("#couponFeedback");
-
     const box = $("#couponBox");
-
     const packageSelect = $("#fieldPackage");
 
     if (
@@ -2024,16 +2062,17 @@
 
     let appliedCode = null;
 
-    /* ----------------------------------------------------
-       A. CALCULAR RESULTADO DO CUPOM
-    ---------------------------------------------------- */
+    function getPackageSlug(selectedPackage) {
+      const normalized = String(selectedPackage || "").toLowerCase();
+      if (normalized.includes("start")) return "start";
+      if (normalized.includes("landing page")) return "landing";
+      if (normalized.includes("crescimento")) return "crescimento";
+      if (normalized.includes("autoridade")) return "autoridade";
+      return "";
+    }
 
     function calculateCoupon(code, selectedPackage) {
-      if (!code) {
-        return null;
-      }
-
-      if (!hasOwn(COUPONS, code)) {
+      if (!code || !hasOwn(COUPONS, code)) {
         return null;
       }
 
@@ -2043,57 +2082,60 @@
         return null;
       }
 
-      const validType = [
-        "percent",
-        "fixed"
-      ].includes(coupon.type);
+      if (coupon.expiresAt) {
+        const limit = new Date(`${coupon.expiresAt}T23:59:59`);
+        if (Number.isFinite(limit.getTime()) && Date.now() > limit.getTime()) {
+          return { expired: true };
+        }
+      }
 
-      const value = Number(
-        coupon.value
-      );
+      const validType = ["percent", "fixed"].includes(coupon.type);
+      const value = Number(coupon.value);
 
-      if (
-        !validType ||
-        !Number.isFinite(value) ||
-        value < 0
-      ) {
+      if (!validType || !Number.isFinite(value) || value < 0) {
         return null;
       }
 
-      const hasPackagePrice =
-        hasOwn(
-          PACKAGE_PRICES,
-          selectedPackage
-        );
-
-      if (!hasPackagePrice) {
+      if (!selectedPackage) {
         return {
           code,
           coupon,
-          calculable: false
+          calculable: false,
+          reason: "no-package"
         };
       }
 
-      const price =
-        PACKAGE_PRICES[
-          selectedPackage
-        ];
+      if (Array.isArray(coupon.packages) && coupon.packages.length) {
+        const slug = getPackageSlug(selectedPackage);
+        if (!slug || !coupon.packages.includes(slug)) {
+          return {
+            code,
+            coupon,
+            calculable: false,
+            reason: "ineligible-package"
+          };
+        }
+      }
 
+      if (!hasOwn(PACKAGE_PRICES, selectedPackage)) {
+        return {
+          code,
+          coupon,
+          calculable: false,
+          reason: "custom-package"
+        };
+      }
+
+      const price = PACKAGE_PRICES[selectedPackage];
       const rawDiscount =
         coupon.type === "percent"
           ? price * (value / 100)
           : value;
 
-      const discount = Math.min(
-        price,
-        Math.max(0, rawDiscount)
-      );
-
+      const discount = Math.min(price, Math.max(0, rawDiscount));
       const finalPrice = Math.max(
         0,
-        Math.round(
-          (price - discount) * 100
-        ) / 100
+        Math.round((price - discount) * 100) / 100
       );
 
       return {
@@ -2106,69 +2148,28 @@
       };
     }
 
-    /* ----------------------------------------------------
-       B. DESCRIÇÃO DO DESCONTO
-    ---------------------------------------------------- */
-
     function discountLabel(result) {
-      if (
-        result.coupon.type === "percent"
-      ) {
-        return (
-          `${result.coupon.value}% OFF`
-        );
+      if (result.coupon.type === "percent") {
+        return `${result.coupon.value}% OFF`;
       }
-
-      return (
-        `${formatCurrency(
-          result.coupon.value
-        )} OFF`
-      );
+      return `${formatCurrency(result.coupon.value)} OFF`;
     }
 
-    /* ----------------------------------------------------
-       C. ATUALIZAR FEEDBACK
-    ---------------------------------------------------- */
-
-    function setFeedback(
-      message,
-      state = ""
-    ) {
-      feedback.textContent =
-        message;
-
-      feedback.classList.toggle(
-        "is-success",
-        state === "success"
-      );
-
-      feedback.classList.toggle(
-        "is-error",
-        state === "error"
-      );
+    function setFeedback(message, state = "") {
+      feedback.textContent = message;
+      feedback.classList.toggle("is-success", state === "success");
+      feedback.classList.toggle("is-error", state === "error");
     }
 
     function resetVisualState() {
       appliedCode = null;
-
-      box.classList.remove(
-        "is-applied"
-      );
-
+      box.classList.remove("is-applied");
       removeButton.hidden = true;
-
       setFeedback("");
     }
 
-    /* ----------------------------------------------------
-       D. APLICAR CUPOM
-    ---------------------------------------------------- */
-
     function applyCoupon() {
-      const code = normalizeCoupon(
-        input.value
-      );
-
+      const code = normalizeCoupon(input.value);
       input.value = code;
 
       if (!code) {
@@ -2176,59 +2177,76 @@
         return null;
       }
 
-      const result =
-        calculateCoupon(
-          code,
-          packageSelect.value
-        );
+      const result = calculateCoupon(code, packageSelect.value);
 
-      if (!result) {
+      if (!result || result.expired) {
         appliedCode = null;
-
-        box.classList.remove(
-          "is-applied"
-        );
-
+        box.classList.remove("is-applied");
         removeButton.hidden = true;
-
         setFeedback(
-          "Cupom inválido ou expirado. " +
-          "Confira o código ou continue sem cupom.",
+          result?.expired
+            ? "Este cupom expirou. Continue sem cupom ou teste outro código."
+            : "Cupom inválido ou expirado. Confira o código ou continue sem cupom.",
           "error"
         );
-
         return null;
       }
 
       if (!result.calculable) {
-        appliedCode = null;
+        appliedCode = code;
+        box.classList.toggle("is-applied", result.reason !== "ineligible-package");
+        removeButton.hidden = false;
 
-        box.classList.remove(
-          "is-applied"
-        );
+        if (result.reason === "no-package") {
+          setFeedback(
+            `Cupom ${code} válido. Selecione um pacote acima para calcular o desconto.`,
+            "success"
+          );
+        } else if (result.reason === "ineligible-package") {
+          const packageNames = {
+            start: "Start",
+            landing: "Landing Page avulsa",
+            crescimento: "Crescimento",
+            autoridade: "Autoridade"
+          };
 
-        removeButton.hidden = true;
+          const allowed = (result.coupon.packages || [])
+            .map((item) => packageNames[item])
+            .filter(Boolean)
+            .join(", ")
+            .replace(/, ([^,]*)$/, " e $1");
 
-        setFeedback(
-          "Cupom identificado. Para projeto personalizado, " +
-          "a aplicação e o valor serão confirmados no atendimento.",
-          "success"
-        );
+          const isLanding =
+            getPackageSlug(packageSelect.value) === "landing";
+
+          setFeedback(
+            isLanding
+              ? `O cupom ${code} não conta para Landing Page avulsa.` +
+                (allowed ? ` Válido para: ${allowed}.` : "")
+              : `O cupom ${code} não se aplica ao pacote selecionado.` +
+                (allowed ? ` Válido para: ${allowed}.` : ""),
+            "error"
+          );
+        } else {
+          setFeedback(
+            `Cupom ${code} registrado. O desconto será confirmado no orçamento personalizado.`,
+            "success"
+          );
+        }
 
         return result;
       }
 
       appliedCode = code;
-
-      box.classList.add(
-        "is-applied"
-      );
-
+      box.classList.add("is-applied");
       removeButton.hidden = false;
 
+      const note = result.coupon.label
+        ? ` (${result.coupon.label})`
+        : "";
+
       setFeedback(
-        `Cupom ${code} aplicado: ` +
-        `${discountLabel(result)}. ` +
+        `Cupom ${code} aplicado: ${discountLabel(result)}${note}. ` +
         `De ${formatCurrency(result.originalPrice)} ` +
         `por ${formatCurrency(result.finalPrice)}.`,
         "success"
@@ -2237,77 +2255,41 @@
       return result;
     }
 
-    /* ----------------------------------------------------
-       E. INPUT
-    ---------------------------------------------------- */
+    input.addEventListener("input", () => {
+      resetVisualState();
+    });
 
-    input.addEventListener(
-      "input",
-      () => {
-        resetVisualState();
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        applyCoupon();
       }
-    );
+    });
 
-    /* ----------------------------------------------------
-       F. BOTÃO APLICAR
-    ---------------------------------------------------- */
+    button.addEventListener("click", applyCoupon);
 
-    button.addEventListener(
-      "click",
-      applyCoupon
-    );
+    removeButton.addEventListener("click", () => {
+      input.value = "";
+      resetVisualState();
+      input.focus();
+    });
 
-    /* ----------------------------------------------------
-       G. BOTÃO REMOVER
-    ---------------------------------------------------- */
-
-    removeButton.addEventListener(
-      "click",
-      () => {
-        input.value = "";
-
-        resetVisualState();
-
-        input.focus();
+    packageSelect.addEventListener("change", () => {
+      if (appliedCode) {
+        applyCoupon();
       }
-    );
-
-    /* ----------------------------------------------------
-       H. RECALCULAR AO TROCAR PACOTE
-    ---------------------------------------------------- */
-
-    packageSelect.addEventListener(
-      "change",
-      () => {
-        if (appliedCode) {
-          applyCoupon();
-        }
-      }
-    );
-
-    /* ----------------------------------------------------
-       I. VERIFICAR NO ENVIO
-
-       Se o visitante digitou e não clicou
-       em Aplicar, a checagem ocorre aqui.
-    ---------------------------------------------------- */
+    });
 
     function verifyBeforeSubmit() {
-      const code = normalizeCoupon(
-        input.value
-      );
-
+      const code = normalizeCoupon(input.value);
       if (!code) {
         resetVisualState();
         return null;
       }
-
       return applyCoupon();
     }
 
-    return {
-      verifyBeforeSubmit
-    };
+    return { verifyBeforeSubmit };
   }
 
   /* ========================================================
@@ -2619,15 +2601,16 @@
         ---------------------------------------------- */
 
         if (
-          informedCoupon &&
+          couponResult &&
+          !couponResult.calculable &&
           (
-            !couponResult ||
-            !couponResult.calculable
+            couponResult.reason === "no-package" ||
+            couponResult.reason === "custom-package"
           )
         ) {
           message.push(
             "",
-            `*Cupom informado (a confirmar):* ${informedCoupon}`
+            `*Cupom informado (a confirmar):* ${couponResult.code}`
           );
         }
 
@@ -2708,12 +2691,57 @@
 
     setupModals();
 
+    setupDailyCards();
+
     const couponController =
       setupCoupons();
 
     setupQuoteForm(
       couponController
     );
+  }
+
+  /* ========================================================
+     14. DESTAQUE DOS CARDS DIÁRIOS
+  ======================================================== */
+
+  function setupDailyCards() {
+    const cards = $$("[data-daily-package]");
+
+    if (!cards.length) {
+      return;
+    }
+
+    const packageButtons = {
+      start: '[data-package*="Start"]',
+      crescimento: '[data-package*="Crescimento"]',
+      autoridade: '[data-package*="Autoridade"]'
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const key = card.dataset.dailyPackage;
+        const selector = packageButtons[key];
+
+        if (!selector) {
+          return;
+        }
+
+        const targetCard = $(selector)?.closest(".package-card");
+
+        if (!targetCard) {
+          return;
+        }
+
+        window.setTimeout(() => {
+          targetCard.classList.add("is-spotlight");
+
+          window.setTimeout(() => {
+            targetCard.classList.remove("is-spotlight");
+          }, 1800);
+        }, 450);
+      });
+    });
   }
 
   init();

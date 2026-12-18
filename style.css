@@ -23,7 +23,7 @@
   --red: #dc2626;
   --red-hover: #ef4444;
   --red-dark: #991b1b;
-  --red-soft: rgba(220, 38, 38, 0.12);
+  --red-soft: rgba(220, 38, 38, 0.09);
 
   --success: #22c55e;
 
@@ -75,6 +75,7 @@ html[data-theme="light"] {
   --subtle: #52525b;
 
   --red-soft: rgba(220, 38, 38, 0.09);
+  --red-hover: #b91c1c;
   --success: #15803d;
 
   --border: #09090b;
@@ -441,8 +442,8 @@ html[data-theme="light"] body::before {
 
   background: linear-gradient(
     135deg,
-    #ef4444,
-    #dc2626
+    #b91c1c,
+    #991b1b
   );
 
   opacity: 0;
@@ -803,6 +804,20 @@ html[data-theme="light"] .hero {
   -webkit-text-fill-color: transparent;
 }
 
+html[data-theme="light"] .gradient-text {
+  background: linear-gradient(
+    110deg,
+    #991b1b,
+    #b91c1c 58%,
+    #dc2626
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
 .hero-description {
   max-width: 550px;
 
@@ -926,8 +941,12 @@ html[data-theme="light"] .hero {
 }
 
 .hero-frame {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 5 / 4;
   border-radius: var(--radius-xl);
+}
+
+.hero-frame .media-image {
+  object-position: center 15%;
 }
 
 .media-image {
@@ -1686,6 +1705,27 @@ html[data-theme="light"] .benefit-card:hover {
   aspect-ratio: 16 / 10;
 
   border-radius: var(--radius-lg);
+}
+
+.project-card--real .project-media {
+  aspect-ratio: 16 / 9;
+  background: #09090b;
+}
+
+.project-card--real .media-image {
+  object-position: center top;
+}
+
+.project-card--real .project-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(9, 9, 11, 0.35),
+    transparent 42%
+  );
+}
+
+.project-card--real .project-words {
+  display: none;
 }
 
 .project-card:hover .project-media {
@@ -3760,6 +3800,14 @@ html[data-theme="light"] .coupon-box {
   .footer-bottom span {
     text-align: center;
   }
+
+  .form-field input,
+  .form-field select,
+  .coupon-controls input {
+    font-size: 16px;
+
+  }
+
 }
 
 /* ==========================================================
@@ -3818,22 +3866,25 @@ html[data-theme="light"] .coupon-box {
   }
 
   .header-cta {
-    width: 39px;
-    height: 39px;
-    min-height: 39px;
+    width: auto;
+    height: 38px;
+    min-height: 38px;
 
-    padding: 0;
+    gap: 5px;
+    padding: 0 12px;
 
-    border-radius: 50%;
+    border-radius: var(--radius-pill);
+
+    font-size: 0.72rem;
   }
 
   .header-cta span {
-    display: none;
+    display: inline;
   }
 
   .header-cta svg {
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
   }
 
   .hero {
@@ -4009,6 +4060,10 @@ html[data-theme="light"] .coupon-box {
     border-radius: 18px;
   }
 
+  .project-card--real .project-media {
+    aspect-ratio: 16 / 9;
+  }
+
   .project-art strong {
     font-size: clamp(2.6rem, 10.5vw, 4.4rem);
   }
@@ -4137,7 +4192,7 @@ html[data-theme="light"] .coupon-box {
     font-size: 0.71rem;
   }
 
-  /* Dock com seis rótulos visíveis */
+ /* Dock com rótulo apenas no item ativo */
 
   .dock {
     bottom: calc(
@@ -4166,27 +4221,57 @@ html[data-theme="light"] .coupon-box {
   .dock__item {
     min-height: 49px;
 
-    gap: 4px;
+    gap: 0;
     padding: 7px 1px;
+
+    transition:
+      gap 180ms var(--ease),
+      color 180ms ease;
   }
 
   .dock__item svg {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
+
+    transition: transform 180ms var(--ease);
   }
 
   .dock__item span {
     display: block;
 
     max-width: 100%;
+    max-height: 0;
 
     overflow: hidden;
 
     font-size: 0.54rem;
     font-weight: 800;
+    line-height: 1.1;
 
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    opacity: 0;
+
+    transition:
+      max-height 180ms var(--ease),
+      opacity 160ms ease;
+  }
+
+  .dock:not(.is-dragging) .dock__item.is-active,
+  .dock__item.is-preview {
+    gap: 3px;
+  }
+
+  .dock:not(.is-dragging) .dock__item.is-active span,
+  .dock__item.is-preview span {
+    max-height: 14px;
+    opacity: 1;
+  }
+
+  .dock:not(.is-dragging) .dock__item.is-active svg,
+  .dock__item.is-preview svg {
+    transform: scale(0.92);
   }
 
   .modal {
@@ -4236,6 +4321,15 @@ html[data-theme="light"] .coupon-box {
 ========================================================== */
 
 @media (max-width: 380px) {
+  .header-cta {
+    padding: 0 11px;
+    font-size: 0.69rem;
+  }
+
+  .header-cta svg {
+    display: none;
+  }
+
   .coupon-controls {
     flex-direction: column;
     align-items: stretch;
@@ -4262,6 +4356,11 @@ html[data-theme="light"] .coupon-box {
 
   .header-shell {
     padding-left: 11px;
+  }
+
+  .header-cta {
+    padding: 0 10px;
+    font-size: 0.67rem;
   }
 
   .hero-title {
@@ -4294,6 +4393,853 @@ html[data-theme="light"] .coupon-box {
     padding: 25px 20px;
   }
 }
+
+
+/* ==========================================================
+   34. SEÇÃO DE VALOR DIÁRIO — PREMIUM REDESIGN
+========================================================== */
+
+.daily-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(220, 38, 38, 0.045),
+      transparent 65%
+    ),
+    var(--section-bg);
+}
+
+/* GRID PRINCIPAL */
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  padding-top: 20px;
+  counter-reset: daily-counter;
+}
+
+/* ==========================================================
+   ESTRUTURA DOS CARDS
+========================================================== */
+
+.daily-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(25px, 2.8vw, 36px);
+  overflow: hidden;
+
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(220, 38, 38, 0.055),
+      transparent 46%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.018),
+      transparent 55%
+    ),
+    var(--surface);
+
+  border: var(--border-size) solid var(--border);
+  border-radius: var(--radius-xl);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.025);
+
+  counter-increment: daily-counter;
+
+  transition:
+    transform var(--duration-normal) var(--ease),
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-normal) var(--ease),
+    background-color var(--duration-normal) var(--ease);
+}
+
+/* Evita que os elementos fiquem atrás dos ornamentos */
+
+.daily-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Linha superior de destaque */
+
+.daily-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    var(--red) 0%,
+    rgba(220, 38, 38, 0.48) 45%,
+    transparent 100%
+  );
+
+  border-radius: 0 0 8px 8px;
+  opacity: 0.65;
+
+  transition:
+    opacity var(--duration-normal) ease,
+    left var(--duration-normal) var(--ease),
+    right var(--duration-normal) var(--ease);
+}
+
+/* Numeração decorativa automática: 01, 02, 03 */
+
+.daily-card::after {
+  content: counter(daily-counter, decimal-leading-zero);
+  position: absolute;
+  top: 18px;
+  right: 23px;
+  z-index: 0;
+
+  font-family: var(--font-heading);
+  font-size: clamp(3.6rem, 5vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: -0.11em;
+  line-height: 1;
+
+  color: var(--text);
+  opacity: 0.055;
+
+  pointer-events: none;
+  user-select: none;
+
+  transition:
+    opacity var(--duration-normal) ease,
+    transform var(--duration-normal) var(--ease);
+}
+
+/* HOVER */
+
+@media (hover: hover) {
+  .daily-card:hover {
+    transform: translate3d(0, -7px, 0);
+    border-color: var(--red);
+
+    box-shadow:
+      0 22px 50px rgba(0, 0, 0, 0.11),
+      0 8px 24px rgba(220, 38, 38, 0.06);
+  }
+
+  .daily-card:hover::before {
+    left: 18px;
+    right: 18px;
+    opacity: 1;
+  }
+
+  .daily-card:hover::after {
+    opacity: 0.10;
+    transform: translate3d(-4px, 3px, 0);
+  }
+}
+
+/* ==========================================================
+   CARD EM DESTAQUE
+========================================================== */
+
+.daily-card--featured {
+  border-color: var(--red);
+  transform: translate3d(0, -8px, 0);
+
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(220, 38, 38, 0.13),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(220, 38, 38, 0.045),
+      transparent 80%
+    ),
+    var(--surface);
+
+  box-shadow:
+    0 18px 45px rgba(220, 38, 38, 0.07),
+    0 8px 22px rgba(0, 0, 0, 0.05);
+}
+
+.daily-card--featured::before {
+  left: 18px;
+  right: 18px;
+  height: 4px;
+  opacity: 1;
+
+  background: linear-gradient(
+    90deg,
+    var(--red),
+    #ff5151 55%,
+    var(--red)
+  );
+}
+
+.daily-card--featured::after {
+  color: var(--red);
+  opacity: 0.12;
+}
+
+@media (hover: hover) {
+  .daily-card--featured:hover {
+    transform: translate3d(0, -14px, 0);
+
+    box-shadow:
+      0 26px 55px rgba(220, 38, 38, 0.13),
+      0 10px 28px rgba(0, 0, 0, 0.07);
+  }
+}
+
+/* ==========================================================
+   ETIQUETA SUPERIOR
+========================================================== */
+
+.daily-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  max-width: calc(100% - 55px);
+  margin-bottom: 24px;
+  padding: 9px 12px;
+
+  color: var(--red-hover);
+  background: rgba(220, 38, 38, 0.075);
+
+  border: 1px solid rgba(220, 38, 38, 0.16);
+  border-radius: 7px;
+
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* Pequeno indicador luminoso */
+
+.daily-card__tag::before {
+  content: "";
+  display: block;
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+
+  box-shadow:
+    0 0 0 3px rgba(220, 38, 38, 0.10);
+}
+
+.daily-card--featured .daily-card__tag {
+  background: rgba(220, 38, 38, 0.13);
+  border-color: rgba(220, 38, 38, 0.28);
+}
+
+/* ==========================================================
+   HEADLINE
+========================================================== */
+
+.daily-card__headline {
+  width: 100%;
+  min-height: 2.6em;
+  margin: 0 0 24px;
+
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.18rem, 1.55vw, 1.48rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* ==========================================================
+   PAINEL DE PREÇO
+========================================================== */
+
+.daily-card__price {
+  position: relative;
+
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 112px;
+  margin: 0 0 18px;
+  padding: 25px 19px 22px;
+
+  color: var(--text);
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(220, 38, 38, 0.065),
+      transparent 80%
+    ),
+    rgba(127, 127, 127, 0.025);
+
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  line-height: 1.05;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  transition:
+    border-color var(--duration-normal) ease,
+    background-color var(--duration-normal) ease;
+}
+
+/* Pequena barra lateral no painel */
+
+.daily-card__price::before {
+  content: "";
+  position: absolute;
+
+  top: 19px;
+  bottom: 19px;
+  left: 0;
+
+  width: 3px;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--red),
+    transparent
+  );
+
+  border-radius: 0 4px 4px 0;
+  opacity: 0.85;
+}
+
+.daily-card--featured .daily-card__price {
+  border-color: rgba(220, 38, 38, 0.27);
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(220, 38, 38, 0.115),
+      rgba(220, 38, 38, 0.015) 85%
+    ),
+    rgba(127, 127, 127, 0.02);
+}
+
+@media (hover: hover) {
+  .daily-card:hover .daily-card__price {
+    border-color: rgba(220, 38, 38, 0.36);
+  }
+}
+
+/* Símbolo monetário */
+
+.daily-card__currency {
+  align-self: flex-start;
+  margin-top: 8px;
+  margin-right: 2px;
+
+  color: var(--red-hover);
+
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/* Número principal */
+
+.daily-card__price strong {
+  font-family: var(--font-heading);
+  font-size: clamp(3.15rem, 4.5vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.095em;
+  line-height: 0.95;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+/* Casas decimais */
+
+.daily-card__decimals {
+  align-self: baseline;
+
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+/* Unidade / período */
+
+.daily-card__unit {
+  margin-left: 7px;
+
+  color: var(--muted);
+
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   INFORMAÇÕES COMPLEMENTARES
+========================================================== */
+
+.daily-card__meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+
+  margin: 0 0 27px;
+  padding: 0 2px;
+
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 550;
+  line-height: 1.6;
+}
+
+/* Marcador informativo */
+
+.daily-card__meta::before {
+  content: "";
+  display: block;
+  flex: 0 0 5px;
+
+  width: 5px;
+  height: 5px;
+  margin-top: 0.65em;
+
+  background: var(--red);
+  border-radius: 50%;
+  opacity: 0.75;
+}
+
+/* ==========================================================
+   CTA — BOTÃO INFERIOR
+========================================================== */
+
+.daily-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+
+  margin-top: auto;
+  padding: 14px 16px;
+
+  color: var(--text);
+
+  background:
+    linear-gradient(
+      100deg,
+      rgba(220, 38, 38, 0.075),
+      rgba(220, 38, 38, 0.025)
+    );
+
+  border: 1px solid rgba(220, 38, 38, 0.16);
+  border-radius: 11px;
+
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--duration-normal) ease,
+    border-color var(--duration-normal) ease,
+    color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease,
+    transform var(--duration-normal) var(--ease);
+}
+
+/* Ícone de seta */
+
+.daily-card__cta svg {
+  display: block;
+  flex: 0 0 18px;
+
+  width: 18px;
+  height: 18px;
+
+  color: var(--red-hover);
+
+  transition:
+    transform var(--duration-normal) var(--ease),
+    color var(--duration-normal) ease;
+}
+
+/* CTA do plano em destaque */
+
+.daily-card--featured .daily-card__cta {
+  color: #ffffff;
+  background: var(--red);
+  border-color: var(--red);
+
+  box-shadow:
+    0 5px 18px rgba(220, 38, 38, 0.16);
+}
+
+.daily-card--featured .daily-card__cta svg {
+  color: #ffffff;
+}
+
+/* Interações */
+
+@media (hover: hover) {
+  .daily-card__cta:hover {
+    color: var(--red-hover);
+    background: rgba(220, 38, 38, 0.11);
+    border-color: rgba(220, 38, 38, 0.4);
+  }
+
+  .daily-card--featured .daily-card__cta:hover {
+    color: #ffffff;
+    background: var(--red-hover);
+    border-color: var(--red-hover);
+
+    box-shadow:
+      0 9px 24px rgba(220, 38, 38, 0.24);
+  }
+
+  .daily-card:hover .daily-card__cta svg {
+    transform: translate3d(5px, 0, 0);
+  }
+}
+
+/* Acessibilidade por teclado */
+
+.daily-card__cta:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+/* ==========================================================
+   LIGHT MODE — CONTRASTE E ACABAMENTO
+========================================================== */
+
+html[data-theme="light"] .daily-card {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(220, 38, 38, 0.035),
+      transparent 48%
+    ),
+    var(--surface);
+
+  border: 1.5px solid #09090b;
+
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.045);
+}
+
+html[data-theme="light"] .daily-card--featured {
+  border: 1.5px solid #09090b;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(220, 38, 38, 0.045),
+      transparent 65%
+    ),
+    var(--surface);
+}
+
+html[data-theme="light"] .daily-card::after {
+  opacity: 0.065;
+}
+
+html[data-theme="light"] .daily-card--featured::after {
+  opacity: 0.11;
+}
+
+html[data-theme="light"] .daily-card__tag {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.055);
+}
+
+html[data-theme="light"] .daily-card__price {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(220, 38, 38, 0.045),
+      rgba(0, 0, 0, 0.012)
+    );
+
+  border-color: rgba(0, 0, 0, 0.10);
+}
+
+html[data-theme="light"] .daily-card--featured .daily-card__price {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(220, 38, 38, 0.085),
+      rgba(220, 38, 38, 0.012)
+    );
+
+  border-color: rgba(220, 38, 38, 0.20);
+}
+
+html[data-theme="light"] .daily-card__cta {
+  background: rgba(220, 38, 38, 0.045);
+  border-color: rgba(220, 38, 38, 0.16);
+}
+
+html[data-theme="light"] .daily-card--featured .daily-card__cta {
+  color: #ffffff;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* ==========================================================
+   COMPATIBILIDADE COM JS-REVEAL
+========================================================== */
+
+.js-reveal .daily-card--featured.is-visible {
+  transform: translate3d(0, -8px, 0);
+}
+
+@media (hover: hover) {
+  .js-reveal .daily-card.is-visible:hover {
+    transform: translate3d(0, -7px, 0);
+  }
+
+  .js-reveal .daily-card--featured.is-visible:hover {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — TABLET
+========================================================== */
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .daily-grid {
+    gap: 14px;
+  }
+
+  .daily-card {
+    padding: 23px;
+  }
+
+  .daily-card__headline {
+    font-size: 1.14rem;
+  }
+
+  .daily-card__price {
+    padding: 23px 13px 20px;
+  }
+
+  .daily-card__price strong {
+    font-size: clamp(2.9rem, 4.1vw, 3.8rem);
+  }
+
+  .daily-card__unit {
+    margin-left: 3px;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — MOBILE / TABLET
+========================================================== */
+
+@media (max-width: 900px) {
+  .daily-grid {
+    grid-template-columns: 1fr;
+    gap: 23px;
+
+    width: min(100%, 500px);
+    margin-inline: auto;
+    padding-top: 12px;
+  }
+
+  .daily-card {
+    padding: clamp(24px, 5vw, 34px);
+  }
+
+  .daily-card--featured,
+  .daily-card--featured:hover,
+  .js-reveal .daily-card--featured.is-visible,
+  .js-reveal .daily-card--featured.is-visible:hover {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .daily-card__headline {
+    min-height: 0;
+    font-size: clamp(1.25rem, 3.5vw, 1.5rem);
+  }
+
+  .daily-card__price strong {
+    font-size: clamp(3.4rem, 9vw, 4.8rem);
+  }
+
+  .daily-card__meta {
+    min-height: 0;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — TELAS PEQUENAS
+========================================================== */
+
+@media (max-width: 480px) {
+  .daily-grid {
+    gap: 18px;
+  }
+
+  .daily-card {
+    padding: 24px 21px;
+    border-radius: 20px;
+  }
+
+  .daily-card::after {
+    top: 19px;
+    right: 20px;
+    font-size: 3.8rem;
+  }
+
+  .daily-card__tag {
+    margin-bottom: 22px;
+    padding: 8px 10px;
+    font-size: 0.61rem;
+  }
+
+  .daily-card__headline {
+    margin-bottom: 22px;
+    font-size: 1.24rem;
+  }
+
+  .daily-card__price {
+    min-height: 105px;
+    padding: 24px 15px 20px;
+  }
+
+  .daily-card__price strong {
+    font-size: clamp(2.85rem, 12vw, 4.15rem);
+  }
+
+  .daily-card__decimals {
+    font-size: 1.35rem;
+  }
+
+  .daily-card__unit {
+    font-size: 0.75rem;
+  }
+
+  .daily-card__meta {
+    margin-bottom: 24px;
+    font-size: 0.79rem;
+  }
+
+  .daily-card__cta {
+    min-height: 50px;
+    font-size: 0.82rem;
+  }
+}
+
+/* TELAS EXTREMAMENTE ESTREITAS */
+
+@media (max-width: 350px) {
+  .daily-card {
+    padding: 21px 17px;
+  }
+
+  .daily-card__price {
+    gap: 2px;
+    padding-inline: 12px;
+  }
+
+  .daily-card__price strong {
+    font-size: 2.75rem;
+  }
+
+  .daily-card__currency {
+    font-size: 0.85rem;
+  }
+
+  .daily-card__decimals {
+    font-size: 1.15rem;
+  }
+}
+
+/* ==========================================================
+   DISPOSITIVOS TOUCH
+========================================================== */
+
+@media (hover: none) {
+  .daily-card:hover {
+    transform: none;
+  }
+
+  .daily-card--featured:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-card,
+  .daily-card::before,
+  .daily-card::after,
+  .daily-card__price,
+  .daily-card__cta,
+  .daily-card__cta svg {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================
+   DESTAQUE AO NAVEGAR PARA O PACOTE
+========================================================== */
+
+.package-card.is-spotlight {
+  border-color: var(--red);
+
+  box-shadow:
+    0 0 0 3px var(--red-soft),
+    0 14px 35px rgba(220, 38, 38, 0.10);
+}
+
 
 /* ==========================================================
    31. ACESSIBILIDADE E MOVIMENTO REDUZIDO
